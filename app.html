@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAJ.pay (Digital Bharat)</title>
+<meta name="claude:search" content="RAJ.pay (Digital Bharat) is an interactive prototype of an Indian digital wallet (Small PPI and Full-KYC tiers) with PIN, password or phone-style pattern app lock, mobile recharge, loans, game premium, OTT subscriptions, bill and insurance premium payments, QR payments, cashback offers and a list of partner apps to connect. Walk through mobile OTP, minimum KYC with an ID number, loading money through a mock payment gateway, and spending at merchants. Shows the ₹10,000 balance cap, monthly and yearly load limits, duplicate webhook handling and a ledger. Dark gold classic layout with five tabs (accounts with invite QR, spends, home, rewards, keeper savings jar), a settings screen, and services grouped by category, linked apps (payments, recharge, social) where you add your own logos, international pay in 12 currencies with members joining from abroad, the डीडी राज कार्ड card at ₹1,00,000, six lock types, risk-based OTP checks, a security center (freeze, own limits, lock on leave, hidden balance, log), a monthly budget, refer five friends for ₹10, 50 D Coins per ₹10,000 paid, bill reminders and a bill splitter. Also known as a prepaid wallet demo or fintech app mockup.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2a49">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RAJ.pay">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Playfair+Display:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f4;--surface:#fff;--ink:#10231f;--mute:#5d716b;--teal:#1b2a49;--teal-ink:#fff;--saf:#e8912d;--line:#dbe4e0;--bad:#b3261e;--ok:#18794e;--track:#e3ebe7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a17;--surface:#15272300;--surface:#152723;--ink:#e6f1ed;--mute:#9bb0a9;--teal:#3fb5a2;--teal-ink:#06201b;--saf:#f2a64a;--line:#25403a;--bad:#ff8a80;--ok:#6fd3a0;--track:#233b35;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a17;--surface:#152723;--ink:#e6f1ed;--mute:#9bb0a9;--teal:#3fb5a2;--teal-ink:#06201b;--saf:#f2a64a;--line:#25403a;--bad:#ff8a80;--ok:#6fd3a0;--track:#233b35;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:20px 18px 40px}
+h1,h2,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:30px;line-height:1.1;margin-bottom:8px}h2{font-size:19px;margin:26px 0 10px}
+p{margin:0 0 14px;color:var(--mute)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--saf);outline-offset:1px}
+button{font:600 16px "Instrument Sans",system-ui,sans-serif;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;background:var(--teal);color:var(--teal-ink);width:100%}
+button.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.sm{width:auto;padding:10px 14px;font-size:14px}
+.note{font-size:13px;color:var(--mute);background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-bottom:18px}
+.err{color:var(--bad);font-size:14px;margin:10px 0 0;min-height:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--mute)}.chk input{width:auto;margin-top:3px}
+.hero{background:var(--teal);color:var(--teal-ink);border-radius:24px;padding:22px;display:flex;align-items:center;gap:18px}
+.hero p{color:inherit;opacity:.8;margin:0 0 2px;font-size:14px}.big{font-size:38px;font-weight:700}
+.ring{flex:none}.ring circle{fill:none;stroke-width:12}
+.meter{margin:12px 0}.meter div.row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--saf);border-radius:6px;transition:width .4s}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item small{display:block;color:var(--mute);font-size:12px}.cr{color:var(--ok);font-weight:600}.dr{font-weight:600}
+.locked{opacity:.6}
+#sheet{position:fixed;inset:0;display:none;background:rgba(5,15,12,.55);z-index:20;align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+.chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;margin-top:8px}.opt input{width:auto}
+.gw{border:2px dashed var(--saf);border-radius:16px;padding:14px;margin:14px 0}
+.gw button{margin-top:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90%}
+.foot{text-align:center;margin-top:26px}.foot a{color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline}
+h2{border-left:4px solid var(--saf);padding-left:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:12px 6px;font-size:13px;font-weight:600;line-height:1.2;border-radius:16px}
+.ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:700}
+.pt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;font-size:13px;font-weight:600;text-align:center}.pt small{font-weight:400;color:var(--mute);font-size:11px}
+.hero{background:linear-gradient(135deg,var(--teal),var(--g2,#1e40af))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g2:#5fb3d6}}
+:root[data-theme="dark"]{--g2:#5fb3d6}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.sc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:18px;border-radius:16px;background:linear-gradient(135deg,var(--saf),#f6c86a);color:#10231f;font-weight:700}
+.sc.done{background:var(--surface);color:var(--ink);border:1px dashed var(--line)}.sc button{background:#10231f;color:#fff}
+.okpop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,15,12,.45);z-index:40;pointer-events:none;animation:pf 1.5s ease both}
+.okc{background:var(--surface);color:var(--ink);padding:26px 30px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:80%;animation:pp .4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pp{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}@keyframes pf{0%,80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.okc,.okpop{animation:none}}
+.gear{margin-left:auto;width:42px;height:42px;padding:0;border-radius:50%;font-size:20px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn button{width:auto;flex:1;max-width:115px;background:none;color:var(--mute);padding:6px 4px;font-size:12px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px}.bn button span{font-size:20px}.bn button.on{color:var(--teal);background:var(--bg)}
+main{padding-bottom:100px}#toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}.qa button{background:none;color:var(--ink);padding:6px 2px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px}
+.trust{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}.trust a{text-decoration:underline;cursor:pointer}
+.hero{box-shadow:0 10px 24px rgba(27,42,73,.25);border-radius:28px}
+h2{border-left:0!important;padding-left:0!important}
+button.tile,.pt,.list{box-shadow:0 1px 3px rgba(16,35,31,.06)}
+/* classic look */
+:root{--bg:#f8f3e8;--surface:#fffcf5;--ink:#1d2433;--mute:#6a6757;--teal:#1b2a49;--teal-ink:#fff;--saf:#b8892b;--line:#e3d9c0;--track:#ece3cc;--g2:#2e3f6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--surface:#1a1f2d;--ink:#efe9d8;--mute:#a7a28f;--teal:#c9a45a;--teal-ink:#1b1608;--saf:#d4b06a;--line:#2c3248;--track:#272c3f;--g2:#3a4a7a}}
+:root[data-theme="dark"]{--bg:#12151f;--surface:#1a1f2d;--ink:#efe9d8;--mute:#a7a28f;--teal:#c9a45a;--teal-ink:#1b1608;--saf:#d4b06a;--line:#2c3248;--track:#272c3f;--g2:#3a4a7a}
+h1,h2,.big,.hero b{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+h2{border-left:0!important;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:6px}
+.hero{background:linear-gradient(135deg,#1b2a49,#2e3f6b)!important;color:#fff!important;border-radius:16px!important;box-shadow:0 8px 20px rgba(27,42,73,.28)!important;border:1px solid rgba(184,137,43,.55)}
+button{border-radius:10px}.panel{border-radius:16px 16px 0 0}
+.sc{background:linear-gradient(135deg,#b8892b,#e0c27a)!important}
+.bn button.on{color:var(--teal);font-weight:700}
+/* classic look */
+h1,h2,.big,.hero b{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);border-bottom:1px solid var(--line)!important;padding-bottom:6px;font-weight:700}
+.hero{border:1px solid #c9a24b;background:linear-gradient(160deg,#0b5d52,#08443c)}
+.list,.panel,.tile,.meter,.note{border-color:var(--line)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f8f3e8;--surface:#fffcf5;--line:#e2d6bd;--ink:#1d2a26;--mute:#6b6556}}
+:root[data-theme="light"]{--bg:#f8f3e8;--surface:#fffcf5;--line:#e2d6bd;--ink:#1d2a26;--mute:#6b6556}
+.bn{border-top:1px solid #c9a24b}
+button{transition:transform .12s ease,box-shadow .2s,background .2s}button:active{transform:scale(.96)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pg>*{animation:up .35s ease both}.pg>*:nth-child(2){animation-delay:.04s}.pg>*:nth-child(3){animation-delay:.08s}.pg>*:nth-child(4){animation-delay:.12s}
+#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0b5d52,#08443c);color:#fff;text-align:center;transition:opacity .45s}#splash.out{opacity:0}
+#splash b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:40px;letter-spacing:.06em}#splash span{color:#e8c97a;font-size:15px;letter-spacing:.2em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v10 dark classic */
+:root[data-theme="dark"]{--bg:#050c09;--surface:#0e1915;--line:#1c2c25;--ink:#f4efe3;--mute:#8e9e96;--teal:#e3ae4c;--teal-ink:#1a1304;--saf:#f08a3c;--ok:#4ade80;--track:#1a2a23}
+:root[data-theme="dark"] body{background:radial-gradient(120% 55% at 50% -8%,#10301f 0%,#050c09 62%) fixed}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.av{width:46px;height:46px;padding:0;border-radius:50%;font-weight:700;font-family:"Playfair Display",Georgia,serif;font-size:18px;background:linear-gradient(135deg,#f1c76a,#b8862b);color:#1a1304;flex:none}
+.sp{flex:1;width:auto;display:flex;gap:8px;align-items:center;justify-content:flex-start;background:var(--surface);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-weight:500;overflow:hidden;white-space:nowrap}#ph{transition:opacity .25s}
+.sq,.eye{width:46px;height:46px;padding:0;border-radius:50%;background:var(--surface);border:1px solid var(--line);flex:none;color:var(--ink)}.eye{width:40px;height:40px}
+.balr{display:flex;align-items:center;gap:10px;margin-bottom:14px}.balr>div{flex:1}.balr small{color:var(--mute);display:block}.balr b{font-family:"Playfair Display",Georgia,serif;font-size:28px}
+.gold{background:linear-gradient(135deg,#f1c76a,#c8912f);color:#1a1304;font-weight:700;width:auto;padding:12px 18px;border-radius:999px}
+.ban{position:relative;overflow:hidden;border-radius:26px;padding:22px;margin:6px 0 16px;background:radial-gradient(90% 120% at 100% 0%,rgba(227,174,76,.35),transparent 60%),linear-gradient(160deg,#0f3a2e,#071a14);border:1px solid #2a4a3d;color:#f4efe3}
+.ban h3{font-family:"Playfair Display",Georgia,serif;font-size:26px;line-height:1.15;margin:6px 0}.ban small{letter-spacing:.2em;color:#e3ae4c;font-weight:700}.ban p{color:#c9d6cf;margin:0 0 14px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px}.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start;flex:none}
+.pill{width:auto;white-space:nowrap;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600}
+.cir{width:78px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;color:var(--ink);padding:0;font-size:12px}.cir span{width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px}
+.gt{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:left;color:var(--ink);width:auto;display:block}.gc span{font-size:26px;display:block;margin-bottom:10px}.gc b{display:block}.gc small{color:var(--mute);font-weight:400}
+.rc{width:240px;min-height:150px;border-radius:22px;padding:18px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1px solid rgba(255,255,255,.12)}.rc b{font-family:"Playfair Display",Georgia,serif;font-size:20px;line-height:1.2;display:block}.rc small{color:rgba(255,255,255,.75);font-weight:400}.rc>span{font-size:28px}
+.lr{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;text-align:left;font-weight:500}.lr .lt{flex:1}.lr small{display:block;color:var(--mute);font-weight:400}.lr .li{font-size:20px;width:34px;text-align:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}.seg button{flex:1;background:none;color:var(--mute);border-radius:999px;padding:10px}.seg button.on{background:var(--bg);color:var(--teal);box-shadow:0 0 0 1px var(--line)}
+.qrb{background:#f7f1e1;border-radius:26px;padding:20px;max-width:260px;margin:0 auto 14px;box-shadow:0 20px 50px rgba(0,0,0,.45)}.qrb svg{width:100%;height:auto;display:block}
+.idc{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:18px}.idc span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px}.idc button{width:40px;height:40px;padding:0;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.pgt{font-family:"Playfair Display",Georgia,serif;font-size:28px;margin:4px 0 14px}
+.cd{display:block;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}.cd .r{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0}.cd b{font-family:"Playfair Display",Georgia,serif;font-size:24px}
+.ddc{width:100%;text-align:left;color:#fff;border-radius:22px;padding:18px;margin:6px 0 14px;background:linear-gradient(135deg,#0b5d52,#1e40af);border:1px solid rgba(255,255,255,.15)}
+.nw{display:flex;gap:12px}.nw>div{flex:1}.nw .bar2{height:34px;border-radius:12px;display:flex;align-items:center;padding:0 10px;font-weight:700;color:#1a1304;margin-top:6px;min-width:44px}
+.coins{display:flex;gap:10px;margin-bottom:14px;overflow-x:auto}.coins span{white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600}
+.scr{height:96px;border-radius:18px;background:linear-gradient(135deg,#f1c76a,#b8862b);color:#1a1304;font-weight:700;width:auto;padding:0}.scr.done{background:var(--surface);color:var(--ink);border:1px dashed var(--line)}
+.jar{position:relative;max-width:260px;margin:0 auto}.jar .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);background:#f4e6c4;color:#2a1d07;padding:10px 18px;border-radius:8px;text-align:center;font-size:12px;box-shadow:0 6px 16px rgba(0,0,0,.4)}.jar .tag b{display:block;font-size:22px;font-family:"Playfair Display",Georgia,serif}
+.jb{display:flex;justify-content:center;align-items:flex-end;gap:22px;margin:18px 0}.jb button{width:76px;height:84px;border-radius:38px 38px 16px 16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:12px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.jb .big2{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#f1c76a,#b8862b);color:#1a1304;font-weight:700;font-size:17px;box-shadow:0 10px 30px rgba(227,174,76,.35)}
+.bn{background:var(--surface);border-top:1px solid var(--line)}.bn button{font-size:11px}.bn button.on{color:var(--teal);background:none;font-weight:700}.bn button.on span{filter:drop-shadow(0 0 8px rgba(227,174,76,.7))}
+
+.rpt{margin:18px 0 6px;font:700 20px "Bricolage Grotesque",system-ui,sans-serif}
+.rpg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.rpg button{background:none;color:var(--ink);padding:2px;font-size:12px;font-weight:500;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:7px;width:auto}
+.rpg b{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;background:linear-gradient(135deg,#0b3d91,#2f6fe0);color:#fff;box-shadow:0 4px 12px rgba(11,61,145,.3)}
+.rpc{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:18px;box-shadow:0 6px 18px rgba(10,30,80,.08)}
+.rpc .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.rpc .h a{color:#2f6fe0;font-weight:600;font-size:14px;cursor:pointer}
+.rpc .rpg b{background:var(--bg);color:var(--teal);box-shadow:none;border:1px solid var(--line)}
+.rps{display:flex;gap:10px;overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.rps button{flex:none;width:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:600}
+.rps button.on{background:#b3261e;color:#fff;border-color:#b3261e}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="window.render&&render()"></script>
+</head>
+<body>
+<main id="app"></main>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+<script>
+var K="small-wallet-demo-v1",mem=null,LIM={m:1000000,fy:12000000,bal:200000000,day:2000000,sp:10000000};
+function fresh(){return{step:"otp",otpSent:false,tries:0,mobile:"",kyc:null,balance:0,ledger:[],orders:{},seq:1}}
+function loadS(){try{var s=localStorage.getItem(K);if(s)return JSON.parse(s)}catch(e){}return mem||fresh()}
+var S=loadS(),SH={mode:null,orderId:null,err:""};
+function save(){mem=S;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function fmt(p){return"₹"+(p/100).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function ist(ts){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit"}).formatToParts(ts),o={};p.forEach(function(x){o[x.type]=+x.value});return o}
+function mk(ts){var a=ist(ts);return a.year*12+a.month}
+function fyk(ts){var a=ist(ts);return a.month>=4?a.year:a.year-1}
+function sums(){var n=Date.now(),m=0,f=0;S.ledger.forEach(function(e){if(e.type==="load"){if(mk(e.ts)===mk(n))m+=e.amt;if(fyk(e.ts)===fyk(n))f+=e.amt}});return{m:m,f:f}}
+function check(amt){var s=sums();
+if(amt<1000)return"Enter at least ₹10.";
+if(s.m+amt>LIM.m)return"Monthly load limit reached. You can add "+fmt(Math.max(0,LIM.m-s.m))+" more this month.";
+if(s.f+amt>LIM.fy)return"Yearly load limit reached. You can add "+fmt(Math.max(0,LIM.fy-s.f))+" more this financial year.";
+if(S.balance+amt>LIM.bal)return"Wallet balance can’t go above "+fmt(LIM.bal)+". You can add "+fmt(LIM.bal-S.balance)+" now.";return""}
+function toast(t){if(QUEUED){t="Saved. It will be sent when your network is back.";QUEUED=false}var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},3200)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* onboarding */
+function sendOtp(){var m=$("mob").value.trim();if(!((S.cc&&S.cc!=="91")?/^\d{6,14}$/:/^[6-9]\d{9}$/).test(m)){$("e").textContent=(S.cc&&S.cc!=="91")?"Enter your mobile number without the country code.":"Enter a valid 10-digit Indian mobile number.";return}
+S.mobile=m;S.otpSent=true;S.tries=0;save();render()}
+function verifyOtp(){var v=$("otp").value.trim();
+if(S.tries>=3){$("e").textContent="Too many attempts. Request a new OTP.";return}
+if(v!=="123456"){S.tries++;save();$("e").textContent="That OTP is wrong. "+(3-S.tries)+" attempts left.";return}
+S.step="kyc";save();render()}
+var DOCS={aadhaar:["Aadhaar number",/^\d{12}$/,"12 digits"],pan:["PAN",/^[A-Z]{5}\d{4}[A-Z]$/,"like ABCDE1234F"],voter:["Voter ID",/^[A-Z]{3}\d{7}$/,"like ABC1234567"],passport:["Passport number",/^[A-Z]\d{7}$/,"like A1234567"],dl:["Driving licence",/^[A-Z]{2}\d{6,13}$/,"like MH1420110062821"]};
+function submitKyc(){var n=$("nm").value.trim(),d=$("doc").value,id=$("oid").value.replace(/\s/g,"").toUpperCase();
+if(n.length<2)return $("e").textContent="Enter your name as on the document.",0;
+if(!DOCS[d][1].test(id))return $("e").textContent="Check the "+DOCS[d][0]+": "+DOCS[d][2]+".",0;
+if(!$("dec").checked)return $("e").textContent="Tick the declaration to continue.",0;
+S.kyc={name:n,doc:d,last4:id.slice(-4),tier:"Small PPI"};S.step="home";save();render()}
+function hint(){var d=$("doc").value;$("oid").placeholder=DOCS[d][2];$("lbl").textContent=DOCS[d][0]}
+
+/* load money */
+function openLoad(){SH={mode:"load",orderId:null,err:""};render()}
+function closeSheet(){stopCam();SH={mode:null,orderId:null,err:""};render()}
+function chip(r){$("amt").value=r}
+function createOrder(){var a=Math.round(parseFloat($("amt").value||"0")*100),e=check(a);
+if(e){SH.err=e;$("sheetErr").textContent=e;return}
+var id="order_"+(S.seq++);S.orders[id]={amt:a,status:"created",method:document.querySelector("input[name=pm]:checked").value};save();SH.mode="gateway";SH.orderId=id;render()}
+function webhook(id){var o=S.orders[id];if(!o)return;
+if(o.status==="credited"||o.status==="refunded"){toast("Duplicate webhook ignored. Order already "+o.status+".");return}
+var e=check(o.amt);
+if(e){o.status="refunded";S.ledger.unshift({id:"L"+(S.seq++),type:"refund",amt:o.amt,ref:id,ts:Date.now(),note:"Refunded to source"});toast("Limit hit after payment. Refunded to your bank.")}
+else{S.balance+=o.amt;o.status="credited";S.ledger.unshift({id:"L"+(S.seq++),type:"load",amt:o.amt,ref:id,after:S.balance,ts:Date.now(),note:"Added via "+o.method.toUpperCase()});toast(fmt(o.amt)+" added to wallet.")}
+save();render()}
+function failOrder(id){S.orders[id].status="failed";save();toast("Payment failed. Nothing was added.");closeSheet()}
+function spendSums(){var n=Date.now(),d=0,f=0,td=dk(n);S.ledger.forEach(function(e){if(e.type==="spend"){if(dk(e.ts)===td)d+=e.amt;if(fyk(e.ts)===fyk(n))f+=e.amt}});return{d:d,f:f}}
+function dk(ts){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(ts)}
+function checkSpend(p){var q=spendSums();
+if(p<100)return"Enter at least ₹1.";
+if(q.d+p>LIM.day)return"Daily payment limit reached. You can pay "+fmt(Math.max(0,LIM.day-q.d))+" more today.";
+if(q.f+p>LIM.sp)return"Payment limit of ₹1,00,000 for this financial year reached. You can pay "+fmt(Math.max(0,LIM.sp-q.f))+" more.";
+if(S.balance-qsum()<p)return"Not enough balance. Add money first.";return""}
+function spend(name,p){var e=checkSpend(p);if(e){toast(e);return false}
+if(S.sec&&p>=STEP&&!AUTHED&&!SYNC){askAuth(function(){AUTHED=true;var ok=spend(name,p);AUTHED=false;if(ok&&!S.offline)toast("Paid "+fmt(p)+" for "+name+(LASTCB?". "+fmt(CBAMT)+" cashback added.":""))});return false}
+if(S.offline&&!SYNC){(S.queue=S.queue||[]).push({name:name,amt:p,key:"k"+Date.now()+"_"+(S.seq++)});QUEUED=true;setTimeout(function(){QUEUED=false},0);save();render();return true}
+S.balance-=p;S.ledger.unshift({id:"L"+(S.seq++),type:"spend",amt:p,after:S.balance,ts:Date.now(),note:name});LASTCB=false;var n=Date.now(),t=0;S.ledger.forEach(function(x){if(x.type==="cashback"&&dk(x.ts)===dk(n))t+=x.amt});S.cbPaid=(S.cbPaid||0)+p;var dc=Math.floor(S.cbPaid/1000000)*50;if(dc>0){S.coins=(S.coins||0)+dc;setTimeout(function(){toast("You earned "+dc+" D Coins!")},1600)}S.cbPaid%=1000000;var cb=0;if(cb>0&&S.balance+cb<=LIM.bal){S.balance+=cb;S.ledger.unshift({id:"L"+(S.seq++),type:"cashback",amt:cb,after:S.balance,ts:n,note:"Cashback on "+name});LASTCB=true;CBAMT=cb;toast("Paid "+fmt(p)+". "+fmt(cb)+" cashback added.")}save();render();return true}
+function resetDemo(){S=fresh();LOCKED=false;applyTier();SH={mode:null,orderId:null,err:""};save();render()}
+
+/* views */
+function row(label,v,cap){if(cap>=1e12)return'<div class="meter"><div class="row"><span>'+label+'</span><span>'+fmt(v)+', no limit</span></div></div>';var pct=Math.min(100,v/cap*100);return'<div class="meter"><div class="row"><span>'+label+'</span><span>'+fmt(v)+" of "+fmt(cap)+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'}
+function viewOtp(){return brand()+'<h1>Open your wallet</h1><p>Small wallet for everyday payments. Add up to ₹10,000 at a time and pay at merchants.</p><div class="note">Prototype: OTP is mocked (use 123456), the payment gateway is simulated, and no real ID data leaves this page.</div>'+
+(S.otpSent?'<label for="otp">Enter the 6-digit OTP sent to +91 '+esc(S.mobile)+'</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"><p class="err" id="e"></p><button onclick="verifyOtp()">Verify OTP</button><div class="acts"><button class="alt" onclick="S.otpSent=false;save();render()">Change number</button><button class="alt" onclick="S.tries=0;toast(\'New OTP sent\')">Resend OTP</button></div>'
+:'<label for="mob">Mobile number</label><input id="mob" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="9876543210"><p class="err" id="e"></p><button onclick="sendOtp()">Send OTP</button>')}
+function viewKyc(){var o="";for(var k in DOCS)o+='<option value="'+k+'">'+DOCS[k][0]+"</option>";
+return'<h1>Confirm your identity</h1><p>Minimum KYC: your name and the ID number of one government document. No upload or video call needed.</p><label for="nm">Name as on the document</label><input id="nm" autocomplete="name"><label for="doc">Document</label><select id="doc" onchange="hint()">'+o+'</select><label for="oid" id="lbl">Aadhaar number</label><input id="oid" autocapitalize="characters" placeholder="12 digits"><div class="chk"><input type="checkbox" id="dec"><label for="dec" style="margin:0;font-weight:400">I declare these details are mine. I understand this wallet is limited to ₹10,000 and can’t send money to people or banks.</label></div><p class="err" id="e"></p><button onclick="submitKyc()">Create wallet</button>'}
+function bankTxt(){return S.bank?"Bank ••••"+esc(S.bank.last4)+"<small>"+esc(S.bank.ifsc)+" · used for refunds and closing"+"</small>":"Bank account<small>Not linked. No PAN needed.</small>"}
+function viewHome(){var s=sums(),q=spendSums(),C=2*Math.PI*54,off=C*(1-Math.min(1,S.balance/LIM.bal)),h="";
+S.ledger.slice(0,8).forEach(function(e){var cr=e.type==="load"||e.type==="cashback";h+='<div class="item"><div>'+esc(e.note)+'<small>'+new Date(e.ts).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+(e.type==="refund"?" · not credited":"")+'</small></div><span class="'+(cr?"cr":"dr")+'">'+(cr?"+":e.type==="refund"?"":"−")+fmt(e.amt)+"</span></div>"});
+if(!h)h='<div class="item"><span>No activity yet. Add money to start.</span></div>';
+return brand()+'<p style="margin-bottom:4px">Hi '+esc(S.kyc.name.split(" ")[0])+', ID ending '+esc(S.kyc.last4)+'</p><div class="hero"><svg class="ring" width="124" height="124" viewBox="0 0 124 124" role="img" aria-label="Balance as share of the ₹10,000 cap"><circle cx="62" cy="62" r="54" stroke="rgba(255,255,255,.25)"/><circle cx="62" cy="62" r="54" stroke="var(--saf)" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 62 62)"/></svg><div><p>Wallet balance</p><div class="big">'+fmt(S.balance)+'</div><p>Room left: '+fmt(LIM.bal-S.balance)+'</p></div></div>'+
+'<div class="acts"><button onclick="openLoad()">Add money</button><button onclick="openScan()">Scan and pay</button></div><div class="list" style="margin-top:12px"><div class="item"><div>'+bankTxt()+'</div><button class="alt sm" onclick="openBank()">'+(S.bank?"Change":"Link")+'</button></div></div><p style="font-size:13px;margin-top:8px">Send to bank or friends isn’t available on this wallet. You can pay merchants by QR.</p>'+
+netCard()+'<h2>Your limits</h2>'+tierCard()+row("Added this month",s.m,LIM.m)+row("Added this financial year",s.f,LIM.fy)+row("Paid today",q.d,LIM.day)+row("Paid this financial year",q.f,LIM.sp)+
+'<h2>Pay at a merchant</h2><p style="font-size:13px;margin:0 0 8px">50 D Coins for every ₹10,000 you pay.</p><div class="acts"><button class="alt" onclick="spend(\'Chai Point\',8000)">Chai Point ₹80</button><button class="alt" onclick="spend(\'Metro recharge\',20000)">Metro ₹200</button><button class="alt" onclick="spend(\'Grocery store\',45000)">Grocery ₹450</button><button class="alt" onclick="spend(\'Cab ride\',120000)">Cab ₹1,200</button></div>'+
+offersHtml()+'<h2>Activity</h2><div class="list">'+h+'</div><div class="foot"><a onclick="resetDemo()">Reset demo</a></div>'}
+function viewSheet(){var x=viewSheet2();if(x)return x;if(SH.mode==="load"){var s=sums();return'<div class="panel"><h2 style="margin-top:0">Add money</h2><p>You can add up to '+fmt(Math.max(0,Math.min(LIM.m-s.m,LIM.bal-S.balance)))+' now.</p><label for="amt">Amount (₹)</label><input id="amt" inputmode="decimal" placeholder="500"><div class="chips"><button class="alt sm" onclick="chip(500)">₹500</button><button class="alt sm" onclick="chip(1000)">₹1,000</button><button class="alt sm" onclick="chip(5000)">₹5,000</button><button class="alt sm" onclick="chip(10000)">₹10,000</button></div><label>Pay from your bank with</label><label class="opt"><input type="radio" name="pm" value="upi" checked>UPI</label><label class="opt"><input type="radio" name="pm" value="netbanking">Net banking</label><p class="err" id="sheetErr"></p><button onclick="createOrder()">Continue to payment</button><button class="alt" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>'}
+if(SH.mode==="gateway"){var o=S.orders[SH.orderId];return'<div class="panel"><h2 style="margin-top:0">Pay '+fmt(o.amt)+'</h2><p>In the real app, the aggregator’s secure checkout opens here. Your bank details never reach our servers.</p><div class="gw"><b>Mock gateway</b><p style="margin:4px 0 0">Order '+SH.orderId+' · '+o.method.toUpperCase()+' · status: '+o.status+'</p><button onclick="webhook(\''+SH.orderId+'\')">Simulate payment success</button><button class="alt" onclick="webhook(\''+SH.orderId+'\')">Replay webhook (test duplicate)</button><button class="alt" onclick="failOrder(\''+SH.orderId+'\')">Simulate payment failure</button></div><button class="alt" onclick="closeSheet()">Done</button></div>'}return""}
+function render(){var a=$("app");if(LOCKED&&S.sec){a.innerHTML=lockView();$("sheet").className="";return}a.innerHTML=S.step==="otp"?viewOtp():S.step==="kyc"?viewKyc():viewHome();var sh=$("sheet");sh.className=SH.mode?"open":"";sh.innerHTML=viewSheet()}
+var CAM=null,TMR=null;
+function stopCam(){clearInterval(TMR);if(CAM){CAM.getTracks().forEach(function(t){t.stop()});CAM=null}}
+function openScan(){SH={mode:"scan",err:""};render()}
+function startCam(){var m=$("scanErr");if(!("BarcodeDetector" in window)||!navigator.mediaDevices){m.textContent="Camera scanning isn’t available here. Paste the QR text or use a sample below.";return}
+var det=new BarcodeDetector({formats:["qr_code"]});
+navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(st){CAM=st;var v=$("cam");v.srcObject=st;v.style.display="block";v.play();TMR=setInterval(function(){det.detect(v).then(function(r){if(r.length){var t=r[0].rawValue;stopCam();handleQr(t)}}).catch(function(){})},500)}).catch(function(){m.textContent="Camera permission was blocked. Paste the QR text or use a sample below."})}
+function parseUpi(t){if(!/^upi:\/\/pay\?/i.test(t))return null;var q={};t.split("?")[1].split("&").forEach(function(kv){var p=kv.split("=");try{q[p[0]]=decodeURIComponent((p[1]||"").replace(/\+/g," "))}catch(e){q[p[0]]=p[1]||""}});return q}
+function handleQr(t){var q=parseUpi((t||"").trim()),m=$("scanErr");
+if(!q||!q.pa){if(m)m.textContent="This isn’t a payment QR. Scan a merchant UPI QR.";return}
+if(!q.mc){stopCam();if(m)m.textContent="This looks like a personal QR. Small wallets can pay merchants only, not people.";return}
+stopCam();SH={mode:"pay",qr:q,err:""};render()}
+function scanPaste(){handleQr($("qrtxt").value)}
+function payQr(){var q=SH.qr,a=Math.round(parseFloat($("qa").value||"0")*100),e=checkSpend(a);if(e){$("payErr").textContent=e;return}
+if(spend("Paid "+(q.pn||q.pa),a)){closeSheet();toast("Paid "+fmt(a)+" to "+(q.pn||q.pa)+(LASTCB?". "+fmt(CBAMT)+" cashback added.":""))}}
+function openBank(){SH={mode:"bank",err:""};render()}
+function linkBank(){var n=$("bn").value.trim(),ac=$("ac").value.replace(/\s/g,""),f=$("ifc").value.trim().toUpperCase(),m=$("bErr");
+if(!/^\d{9,18}$/.test(ac))return m.textContent="Account number should be 9 to 18 digits.",0;
+if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(f))return m.textContent="IFSC should look like HDFC0001234.",0;
+if(n.toLowerCase().indexOf(S.kyc.name.trim().split(" ")[0].toLowerCase())<0)return m.textContent="Name on the bank account must match your wallet name.",0;
+S.bank={last4:ac.slice(-4),ifsc:f};save();closeSheet();toast("Bank account verified with a ₹1 test deposit.")}
+function unlinkBank(){S.bank=null;save();closeSheet()}
+function viewSheet2(){var m=SH.mode;
+if(m==="auth")return'<div class="panel"><h2 style="margin-top:0">Confirm it’s you</h2><p>Enter your '+(LK(S.sec.t))+' to continue.</p>'+entryHtml(S.sec.t)+'<p class="err" id="aErr"></p><button onclick="doAuth()">Confirm</button>'+(S.bio?'<button class="alt" style="margin-top:8px" onclick="bioAuth()">Use fingerprint or face</button>':'')+'<button class="alt" style="margin-top:8px" onclick="cancelAuth()">Cancel</button></div>';
+if(m==="sec")return'<div class="panel"><h2 style="margin-top:0">Security</h2><p>'+(S.sec?"App lock is on ("+LK(S.sec.t)+"). Payments of ₹2,000 or more ask for it again. The app also locks after 1 minute idle.":"Lock the app and confirm bigger payments with a PIN or password.")+'</p><div class="acts"><button class="alt" onclick="secType(1)">Use PIN</button><button class="alt" onclick="secType(2)">Use pattern</button></div><div id="sx" style="margin-top:14px"></div><p class="err" id="sErr"></p>'+(S.sec?'<button class="alt" onclick="enrollBio()">Turn on fingerprint or face</button><button class="alt" style="margin-top:8px" onclick="secOff()">Turn off app lock</button>':'')+'<button class="alt" style="margin-top:8px" onclick="closeSheet()">Close</button></div>';
+if(m==="loan")return'<div class="panel"><h2 style="margin-top:0">Get a loan</h2><p>Sample partner lender. Money goes to your bank account ending '+esc(S.bank?S.bank.last4:"")+', not the wallet. Repayment is also from your bank.</p><label for="la">Amount (₹5,000 to ₹50,000)</label><input id="la" inputmode="numeric" placeholder="10000"><label for="lt">Tenure</label><select id="lt"><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select><button class="alt" style="margin-top:12px" onclick="loanCalc()">See loan details</button><div id="lsum" class="note" style="margin-top:12px;display:none"></div><p class="err" id="lErr"></p><button id="lbtn" style="display:none" onclick="takeLoan()">Accept loan</button><button class="alt" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>';
+if(m==="bill"){var b=BILLS[SH.bi];return'<div class="panel"><h2 style="margin-top:0">'+b[0]+'</h2><p>Prototype: the bill payment network is simulated.</p>'+(b[0]==="Game or app premium"?'<p>For in-app purchases and subscriptions only. Cash-prize and betting games are not allowed.</p>':'')+'<label for="bz">Company name</label><input id="bz" value="'+esc(SH.pre||"")+'" placeholder="Name of insurer or provider"><label for="bid">'+b[1]+'</label><input id="bid" autocapitalize="characters"><label for="ba">Amount (₹)</label><input id="ba" inputmode="decimal"><p class="err" id="bErr2"></p><button onclick="payBill()">Pay from wallet</button><button class="alt" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>'}
+if(m==="recharge")return'<div class="panel"><h2 style="margin-top:0">Recharge mobile</h2><p>Prototype: the bill payment network is simulated.</p><label for="op">Operator</label><select id="op"><option>Airtel</option><option>Jio</option><option>Vi</option></select><label for="rm">Mobile number</label><input id="rm" inputmode="numeric" maxlength="10"><label for="ra">Amount (₹)</label><input id="ra" inputmode="decimal" placeholder="199"><p class="err" id="rErr"></p><button onclick="payRecharge()">Pay from wallet</button><button class="alt" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>';
+if(m==="upgrade")return'<div class="panel"><h2 style="margin-top:0">Upgrade to Full-KYC</h2><p>Full KYC needs your PAN and Aadhaar-based eKYC or a video KYC call. You get no monthly add-money limits, a ₹20,00,000 balance and ₹20,000 a day in payments. Prototype: the video KYC step is simulated.</p><label for="pan">PAN</label><input id="pan" autocapitalize="characters" placeholder="ABCDE1234F"><p class="err" id="uErr"></p><button onclick="upgradeKyc()">Complete video KYC (simulated)</button><button class="alt" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>';
+if(m==="scan")return'<div class="panel"><h2 style="margin-top:0">Scan and pay</h2><p>Scan a merchant UPI QR code.</p><video id="cam" playsinline muted style="display:none;width:100%;border-radius:16px;margin-bottom:10px"></video><button onclick="startCam()">Open camera</button><label for="qrtxt">Or paste the QR text</label><input id="qrtxt" placeholder="upi://pay?pa=..."><button class="alt" style="margin-top:8px" onclick="scanPaste()">Use this QR</button><div class="chips"><button class="alt sm" onclick="handleQr(\'upi://pay?pa=chaipoint@okbank&pn=Chai%20Point&mc=5812\')">Sample merchant QR</button><button class="alt sm" onclick="handleQr(\'upi://pay?pa=rahul@okbank&pn=Rahul\')">Sample personal QR</button></div><p class="err" id="scanErr"></p><button class="alt" onclick="closeSheet()">Cancel</button></div>';
+if(m==="pay"){var q=SH.qr;return'<div class="panel"><h2 style="margin-top:0">Pay '+esc(q.pn||q.pa)+'</h2><p>'+esc(q.pa)+'</p>'+(q.am?'<div class="big" style="margin-bottom:12px">'+fmt(Math.round(parseFloat(q.am)*100))+'</div><input id="qa" type="hidden" value="'+esc(q.am)+'">':'<label for="qa">Amount (₹)</label><input id="qa" inputmode="decimal" placeholder="80">')+'<p class="err" id="payErr"></p><button onclick="payQr()">Pay from wallet</button><button class="alt" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>'}
+if(m==="bank")return'<div class="panel"><h2 style="margin-top:0">Link bank account</h2><p>No PAN needed. We verify the account with a ₹1 test deposit and match the name. Used only for refunds and closing your wallet. Prototype: verification is simulated.</p><label for="bn">Name on bank account</label><input id="bn" autocomplete="name"><label for="ac">Account number</label><input id="ac" inputmode="numeric"><label for="ifc">IFSC</label><input id="ifc" autocapitalize="characters" placeholder="HDFC0001234"><p class="err" id="bErr"></p><button onclick="linkBank()">Verify and link</button>'+(S.bank?'<button class="alt" style="margin-top:8px" onclick="unlinkBank()">Remove linked account</button>':'')+'<button class="alt" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>';
+return""}
+var LASTCB=false,APP_NAME="RAJ.pay (Digital Bharat)";
+function brand(){return'<div style="font-weight:700;font-size:15px;margin-bottom:14px">'+APP_NAME+'</div>'}
+var PARTNERS=[["BHIM","UPI"],["PhonePe","UPI"],["Google Pay","UPI"],["Paytm","UPI"],["Airtel Thanks","Recharge and bills"],["MyJio","Recharge and bills"]];
+function offersHtml(){if(S.lite)return loansHtml()+billsHtml();var o=loansHtml()+billsHtml()+'<h2>Offers</h2><div class="list"><div class="item"><div>Recharge your mobile<small>Airtel, Jio or Vi. 50 D Coins for every ₹10,000 paid.</small></div><button class="alt sm" onclick="openRecharge()">Recharge</button></div><div class="item"><div>Pay by QR at shops<small>50 D Coins for every ₹10,000 paid by QR.</small></div><button class="alt sm" onclick="openScan()">Scan</button></div></div><p style="font-size:13px;margin-top:8px">These are sample offers. Live offers from other companies need a signed agreement with each one.</p><h2>Connect other apps</h2><div class="list">';
+PARTNERS.forEach(function(p){o+='<div class="item"><div>'+p[0]+'<small>'+p[1]+'</small></div><span style="color:var(--mute);font-size:14px">Not connected</span></div>'});
+return o+'</div><p style="font-size:13px;margin-top:8px">Connecting needs each partner’s approval and technical onboarding, so these stay off until then.</p>'}
+var BILLS=[["Insurance premium","Policy number"],["Electricity","Consumer number"],["DTH and broadband","Subscriber ID"],["Gas cylinder or pipeline","Customer ID"],["Water bill","Consumer number"],["FASTag recharge","Vehicle number"],["School or college fees","Student ID"],["Property tax","Property ID"],["Game or app premium","Player ID or email"],["OTT subscription","Registered mobile or email"]];
+function billsHtml(){var h='<h2>Pay bills and premiums</h2><div class="acts">';BILLS.forEach(function(b,i){h+='<button class="alt" onclick="openBill('+i+')">'+b[0]+'</button>'});return h+'</div><p style="font-size:13px;margin-top:8px">Pay any biller from one place. Prototype: the bill payment network is simulated.</p>'}
+function openBill(i){SH={mode:"bill",bi:i,err:""};render()}
+function payBill(){var b=BILLS[SH.bi],z=$("bz").value.trim(),id=$("bid").value.trim(),a=Math.round(parseFloat($("ba").value||"0")*100),m=$("bErr2");
+if(z.length<2)return m.textContent="Enter the company name, like the insurer or provider.",0;
+if(!/^[A-Za-z0-9\-\/@._+]{4,48}$/.test(id))return m.textContent="Check the "+b[1].toLowerCase()+". Use letters and numbers only.",0;
+if(b[0]==="Game or app premium"&&/rummy|poker|fantasy|bet|casino|teen patti|lottery|satta|cash game/i.test(z))return m.textContent="Cash-prize and betting games can’t be paid from this wallet. Only in-app purchases and subscriptions.",0;
+var e=checkSpend(a);if(e)return m.textContent=e,0;
+if(spend(b[0]+": "+z,a)){closeSheet();toast("Paid "+fmt(a)+" to "+z+(LASTCB?". "+fmt(CBAMT)+" cashback added.":""))}}
+var QUEUED=false,SYNC=false,CBAMT=0;
+function qsum(){var t=0;(S.queue||[]).forEach(function(x){t+=x.amt});return t}
+function tglLite(){S.lite=!S.lite;save();render()}
+function tglOff(){if(S.offline){goOnline()}else{S.offline=true;save();render()}}
+function goOnline(){S.offline=false;var q=S.queue||[],ok=0,bad=0;S.queue=[];SYNC=true;q.forEach(function(x){if(spend(x.name,x.amt))ok++;else bad++});SYNC=false;save();render();toast(ok+" payment(s) sent"+(bad?", "+bad+" could not be sent":""))}
+function netCard(){var n=(S.queue||[]).length;return'<div class="list" style="margin-top:12px"><div class="item"><div>Data saver<small>Shows only essentials and uses far less data.</small></div><button class="alt sm" onclick="tglLite()">'+(S.lite?"On":"Off")+'</button></div><div class="item"><div>Simulate no network<small>Payments are saved and sent when you are back online.'+(n?" "+n+" waiting.":"")+'</small></div><button class="alt sm" onclick="tglOff()">'+(S.offline?"Go online":"Go offline")+'</button></div><div class="item"><div>App lock<small>'+(S.sec?"On. Payments of ₹2,000 or more need it.":"Off. Add a PIN or password.")+'</small></div><button class="alt sm" onclick="openSec()">'+(S.sec?"Manage":"Set up")+'</button></div></div>'}
+function loansHtml(){var l=S.loans||[],h='<h2>Loans</h2><div class="list">';l.forEach(function(x){h+='<div class="item"><div>Loan of ₹'+x.P.toLocaleString("en-IN")+'<small>EMI ₹'+x.emi.toLocaleString("en-IN")+' x '+x.n+' months from bank ending '+esc(x.bank)+'</small></div><span class="cr">Active</span></div>'});if(!l.length)h+='<div class="item"><span>No loans yet.</span></div>';return h+'</div><button class="alt" style="margin-top:10px" onclick="openLoan()">Get a loan</button><p style="font-size:13px;margin-top:8px">Loans come from a partner lender, are paid to your bank account and repaid from it, never through the wallet.</p>'}
+function openLoan(){if(S.tier!=="full"){toast("Loans need a Full-KYC wallet. Upgrade first.");return}if(!S.bank){toast("Link your bank account first. Loans are paid to it.");return}SH={mode:"loan",err:""};render()}
+function loanCalc(){var P=Math.round(parseFloat($("la").value||"0")),n=parseInt($("lt").value),m=$("lErr");if(!(P>=5000&&P<=50000))return m.textContent="Enter an amount from ₹5,000 to ₹50,000.",0;m.textContent="";var r=0.24/12,emi=Math.round(P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)),fee=Math.round(P*0.02),tot=emi*n,L=function(v){return"₹"+v.toLocaleString("en-IN")};SH.ln={P:P,n:n,emi:emi,fee:fee,tot:tot};var s=$("lsum");s.style.display="block";s.innerHTML="Loan amount: "+L(P)+"<br>Processing fee (2%): "+L(fee)+"<br>You receive: "+L(P-fee)+"<br>EMI: "+L(emi)+" x "+n+" months<br>Total you repay: "+L(tot)+"<br>Interest rate: 24% a year (sample)";$("lbtn").style.display="block"}
+function takeLoan(){if(!SH.ln)return;var x=SH.ln;x.bank=S.bank.last4;x.ts=Date.now();(S.loans=S.loans||[]).push(x);save();closeSheet();toast("Loan approved. ₹"+(x.P-x.fee).toLocaleString("en-IN")+" sent to your bank (simulated).")}
+var LOCKED=false,PEND=null,IDLE=null,STEP=200000,AUTHED=false;
+function hashIt(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function rnd(n){return crypto.getRandomValues(new Uint8Array(n))}
+function armIdle(){clearTimeout(IDLE);IDLE=setTimeout(function(){if(S.sec&&S.step==="home"){LOCKED=true;render()}},(S.sx&&S.sx.idle)||60000)}
+document.addEventListener("click",armIdle);
+document.addEventListener("visibilitychange",function(){if(S.sec&&S.step==="home"){if(document.hidden)LOCKED=true;else render()}});
+function pp(n){var e=$("sv");if(e.value.length<9&&e.value.indexOf(n)<0)e.value+=n;$("pd").textContent="\u25cf".repeat(e.value.length)}
+function clearPp(){$("sv").value="";$("pd").textContent=""}
+function entryHtml(t){if(t==="pin")return'<input id="sv" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6-digit PIN">';var h='<input id="sv" type="hidden"><div id="pd" style="height:26px;text-align:center;letter-spacing:4px" aria-live="polite"></div><div style="display:grid;grid-template-columns:repeat(3,64px);gap:12px;justify-content:center">';for(var i=1;i<=9;i++)h+='<button class="alt" style="width:64px;height:64px;border-radius:50%;padding:0" onclick="pp('+i+')" aria-label="Dot '+i+'">'+i+'</button>';return h+'</div><button class="alt sm" style="margin:10px auto 0;display:block" onclick="clearPp()">Clear</button>'}
+function lockView(){return brand()+'<h1>Unlock</h1><p>Enter your '+(LK(S.sec.t))+' to open your wallet.</p>'+entryHtml(S.sec.t)+'<p class="err" id="aErr"></p><button onclick="unlock()">Unlock</button>'+(S.bio?'<button class="alt" style="margin-top:8px" onclick="bioUnlock()">Use fingerprint or face</button>':'')}
+function checkSecret(cb){var m=$("aErr"),n=Date.now();if(S.lockUntil&&n<S.lockUntil){m.textContent="Too many tries. Wait "+Math.ceil((S.lockUntil-n)/1000)+" seconds.";return}hashIt(S.sec.s+$("sv").value).then(function(h){if(h===S.sec.h){S.fails=0;S.lockUntil=0;save();cb()}else{S.fails=(S.fails||0)+1;if(S.fails>=5)S.lockUntil=Date.now()+30000*Math.pow(2,Math.min(S.fails-5,4));save();m.textContent=S.fails>=5?"Too many tries. Locked for a while.":"That isn\u2019t right. "+(5-S.fails)+" tries left."}})}
+function unlock(){checkSecret(function(){LOCKED=false;armIdle();render()})}
+function askAuth(cb){PEND=cb;SH={mode:"auth",err:""};render()}
+function doAuth(){checkSecret(function(){var cb=PEND;PEND=null;closeSheet();if(cb)cb()})}
+function cancelAuth(){PEND=null;closeSheet()}
+function bioCheck(cb){navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:new Uint8Array(S.bio)}],userVerification:"required",timeout:60000}}).then(function(){cb()}).catch(function(){var m=$("aErr");if(m)m.textContent="Biometric check failed. Use your "+(LK(S.sec.t))+"."})}
+function bioUnlock(){bioCheck(function(){LOCKED=false;armIdle();render()})}
+function bioAuth(){bioCheck(function(){var cb=PEND;PEND=null;closeSheet();if(cb)cb()})}
+function enrollBio(){var m=$("sErr");if(!window.PublicKeyCredential||!navigator.credentials){m.textContent="Fingerprint or face isn\u2019t available in this browser. The real app uses the phone\u2019s biometric prompt.";return}navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:APP_NAME},user:{id:rnd(8),name:"wallet-user",displayName:"Wallet user"},pubKeyCredParams:[{type:"public-key",alg:-7}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}}).then(function(c){S.bio=Array.from(new Uint8Array(c.rawId));save();closeSheet();toast("Fingerprint or face is on.")}).catch(function(){m.textContent="Couldn\u2019t turn it on here. The real app uses the phone\u2019s biometric prompt."})}
+function openSec(){if(S.sec){askAuth(function(){SH={mode:"sec",err:""};render()})}else{SH={mode:"sec",err:""};render()}}
+function secType(k){var t=k===1?"pin":"pattern";SH.t=t;$("sx").innerHTML=entryHtml(t)+'<button style="margin-top:12px" onclick="saveSec()">Save lock</button>'}
+function saveSec(){var v=$("sv").value,t=SH.t,m=$("sErr");if(!t){m.textContent="Choose a PIN or password first.";return}if(t==="pin"&&!/^\d{6}$/.test(v)){m.textContent="PIN must be 6 digits.";return}if(t==="pattern"&&v.length<4){m.textContent="Connect at least 4 dots.";return}var s=Array.from(rnd(8)).join("-");hashIt(s+v).then(function(h){S.sec={t:t,s:s,h:h,g:(t==="pattern"?3:2)};S.bio=null;S.fails=0;save();closeSheet();toast("App lock is on.")})}
+function secOff(){S.sec=null;S.bio=null;LOCKED=false;save();closeSheet();toast("App lock is off.")}
+var ICONS=["🛡️","⚡","📺","🔥","💧","🚗","🎓","🏠","🎮"],COLS=["#0f766e","#1d4ed8","#c2410c","#b45309","#0e7490","#334155","#15803d","#4338ca","#1e40af","#b91c1c"];
+var OTT=[["Netflix","N","#b91c1c"],["Prime Video","P","#1d4ed8"],["JioHotstar","J","#4338ca"],["SonyLIV","S","#0e7490"],["ZEE5","Z","#15803d"],["YouTube Premium","Y","#c2410c"]];
+function brand(){return'<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#lg)"/><rect x="8" y="12" width="20" height="14" rx="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 16h20" stroke="#fff" stroke-width="2"/><circle cx="24" cy="21" r="2" fill="#f2a33a"/></svg><b>'+APP_NAME+'</b></div>'}
+function tile(ico,col,label,click){return'<button class="tile" onclick="'+click+'"><span class="ico" style="background:'+col+'">'+ico+'</span>'+label+'</button>'}
+function billsHtml(){var h='<h2>Pay bills and premiums</h2><div class="tiles">';BILLS.forEach(function(b,i){if(i<9)h+=tile(ICONS[i],COLS[i],b[0],"openBill("+i+")")});return h+'</div><p style="font-size:13px;margin-top:8px">Pay any biller from one place. Prototype: the bill payment network is simulated.</p>'}
+function ottHtml(){var h='<h2>OTT subscriptions</h2><div class="tiles">';OTT.forEach(function(o,i){h+=tile(o[1],o[2],o[0],"openOtt("+i+")")});return h+'</div><p style="font-size:13px;margin-top:8px">Letter badges stand in for each service’s logo. Official logos need the company’s permission.</p>'}
+function openOtt(i){SH={mode:"bill",bi:9,pre:OTT[i][0],err:""};render()}
+function offersHtml(){if(S.lite)return loansHtml()+billsHtml()+ottHtml();var p='<h2>Connect other apps</h2><div class="tiles">';PARTNERS.forEach(function(x,i){p+='<div class="pt"><span class="ico" style="background:'+COLS[(i+2)%COLS.length]+'">'+x[0].charAt(0)+'</span>'+x[0]+'<small>Not connected</small></div>'});p+='</div><p style="font-size:13px;margin-top:8px">Letter badges stand in for each app’s logo. Connecting and using official logos needs each partner’s approval.</p>';
+var o='<h2>Offers</h2><div class="list"><div class="item"><div>Recharge your mobile<small>Airtel, Jio or Vi. 50 D Coins for every ₹10,000 paid.</small></div><button class="alt sm" onclick="openRecharge()">Recharge</button></div><div class="item"><div>Pay by QR at shops<small>50 D Coins for every ₹10,000 paid by QR.</small></div><button class="alt sm" onclick="openScan()">Scan</button></div></div><p style="font-size:13px;margin-top:8px">These are sample offers. Live offers from other companies need a signed agreement with each one.</p>';
+return loansHtml()+billsHtml()+ottHtml()+o+p}
+function openRecharge(){SH={mode:"recharge",err:""};render()}
+function payRecharge(){var op=$("op").value,mob=$("rm").value.trim(),a=Math.round(parseFloat($("ra").value||"0")*100),m=$("rErr");
+if(!/^[6-9]\d{9}$/.test(mob))return m.textContent="Enter a valid 10-digit mobile number.",0;
+var e=checkSpend(a);if(e)return m.textContent=e,0;
+if(spend("Recharge "+op+" ending "+mob.slice(-4),a)){closeSheet();toast("Recharge of "+fmt(a)+" sent to "+op+(LASTCB?". "+fmt(CBAMT)+" cashback added.":""))}}
+function applyTier(){var f=S.tier==="full";LIM.m=f?1e12:1000000;LIM.fy=f?1e12:12000000;LIM.bal=200000000;LIM.day=2000000;LIM.sp=f?1e12:10000000}
+function openUpgrade(){SH={mode:"upgrade",err:""};render()}
+function upgradeKyc(){var p=$("pan").value.trim().toUpperCase(),m=$("uErr");if(!/^[A-Z]{5}\d{4}[A-Z]$/.test(p))return m.textContent="PAN should look like ABCDE1234F.",0;S.tier="full";S.kyc.tier="Full-KYC";S.kyc.pan=p.slice(-4);save();applyTier();closeSheet();toast("Upgraded to Full-KYC wallet.")}
+function tierCard(){return S.tier==="full"?'<div class="note">Full-KYC wallet: balance up to ₹20,00,000. Payments are capped at ₹20,000 a day.</div>':'<div class="note">Small wallet: balance up to ₹20,00,000, payments up to ₹20,000 a day. <a onclick="openUpgrade()" style="text-decoration:underline;cursor:pointer;font-weight:600">Upgrade to Full-KYC</a> to add more than ₹10,000 a month with no monthly limits.</div>'}
+/* ---- extra features: rewards, insights, history, invite, success pop ---- */
+(function(){
+var HF={t:"all",q:""},RW=[100,200,200,500,500,1000,2000];
+function cards(){S.cards=S.cards||[];return S.cards}
+function cat(n){n=n||"";return /chai|cafe|food|restaurant|swiggy|zomato/i.test(n)?"Food and drinks":/metro|cab|fuel|bus|train|travel/i.test(n)?"Travel":/recharge|airtel|jio/i.test(n)?"Recharge":/bill|electric|water|gas|insurance|premium|loan|ott|subscription|game/i.test(n)?"Bills and subscriptions":"Shopping and other"}
+function when(ts){return new Date(ts).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function celebrate(t){var d=document.createElement("div");d.className="okpop";d.innerHTML="<div class='okc'><svg width='64' height='64' viewBox='0 0 64 64' aria-hidden='true'><circle cx='32' cy='32' r='30' fill='var(--ok)'/><path d='M18 33l10 10 18-20' fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg><b>"+esc(t)+"</b></div>";document.body.appendChild(d);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}setTimeout(function(){d.remove()},1500)}
+var _sp=spend;spend=function(){var b=S.ledger.length,r=_sp.apply(this,arguments);
+if(r&&S.ledger.length>b&&S.ledger[0].type==="spend"){var c=cards();c.unshift({id:"c"+Date.now(),open:false});if(c.length>30)c.length=30;save();render();celebrate("Payment successful. Scratch card earned!")}return r};
+window.HF=HF;window.histRows=histRows;window.openCards=function(){SH={mode:"cards",err:""};render()};
+window.scratch=function(id){var c=cards().filter(function(x){return x.id===id})[0];if(!c||c.open)return;var a=RW[Math.floor(Math.random()*RW.length)];if(S.balance+a>LIM.bal)a=0;c.open=true;c.amt=a;if(a){S.balance+=a;S.ledger.unshift({id:"L"+(S.seq++),type:"cashback",amt:a,after:S.balance,ts:Date.now(),note:"Scratch card reward"})}save();render();celebrate(a?"You won "+fmt(a)+"!":"Better luck next time")};
+window.openHist=function(){SH={mode:"hist",err:""};render()};
+window.hf=function(t){HF.t=t;render()};
+window.hq=function(v){HF.q=v;$("hl").innerHTML=histRows()};
+window.invite=function(){var code=refCode(),t="Join me on RAJ.pay (Digital Bharat), a simple wallet for everyday payments. Use my code "+code+".";if(navigator.share){navigator.share({text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast("Invite message copied.")},function(){toast("Your code: "+code)})}else toast("Your code: "+code)};
+function refCode(){return(S.kyc.name.split(" ")[0].replace(/[^A-Za-z]/g,"").toUpperCase().slice(0,4)||"RAJ")+S.kyc.last4}
+function histRows(){var q=HF.q.toLowerCase(),h="";S.ledger.forEach(function(e){var t=e.type==="spend"?"paid":e.type==="load"?"added":e.type==="cashback"?"cashback":"other";if(HF.t!=="all"&&HF.t!==t)return;if(q&&(e.note||"").toLowerCase().indexOf(q)<0)return;var cr=e.type==="load"||e.type==="cashback";h+="<div class='item'><div>"+esc(e.note)+"<small>"+when(e.ts)+"</small></div><span class='"+(cr?"cr":"dr")+"'>"+(cr?"+":"")+fmt(e.amt)+"</span></div>"});return h||"<div class='item'><span>Nothing matches.</span></div>"}
+function cardsSheet(){var h="<div class='panel'><h2 style='margin-top:0'>Scratch cards</h2><p>Earn one with every payment. Win up to ₹20 cashback.</p>",c=cards();if(!c.length)h+="<div class='note'>No cards yet. Pay at a merchant to earn one.</div>";c.forEach(function(x){h+=x.open?"<div class='sc done'><span>"+(x.amt?"You won "+fmt(x.amt):"Better luck next time")+"</span></div>":"<div class='sc'><span>Scratch card</span><button class='sm' onclick='scratch(\""+x.id+"\")'>Scratch</button></div>"});return h+"<button class='alt' style='margin-top:14px' onclick='closeSheet()'>Close</button></div>"}
+function histSheet(){var h="<div class='panel'><h2 style='margin-top:0'>All activity</h2><input id='hqi' type='search' placeholder='Search payments' aria-label='Search payments' value='"+esc(HF.q)+"' oninput='hq(this.value)'><div class='chips'>";[["all","All"],["paid","Paid"],["added","Added"],["cashback","Cashback"]].forEach(function(f){h+="<button class='sm"+(HF.t===f[0]?"":" alt")+"' onclick='hf(\""+f[0]+"\")'>"+f[1]+"</button>"});return h+"</div><div class='list' id='hl' style='margin-top:12px'>"+histRows()+"</div><button class='alt' style='margin-top:14px' onclick='closeSheet()'>Close</button></div>"}
+var _v2=viewSheet2;viewSheet2=function(){if(SH.mode==="cards")return cardsSheet();if(SH.mode==="hist")return histSheet();return _v2()};
+function extras(){var n=Date.now(),m={},tot=0,un=cards().filter(function(x){return!x.open}).length;S.ledger.forEach(function(e){if(e.type==="spend"&&mk(e.ts)===mk(n)){var k=cat(e.note);m[k]=(m[k]||0)+e.amt;tot+=e.amt}});
+var h="<h2>Rewards</h2><div class='list'><div class='item'><div>Scratch cards<small>"+un+" waiting. Pay to earn more.</small></div><button class='sm' onclick='openCards()'>Open</button></div><div class='item'><div>Invite friends<small>Your code "+esc(refCode())+"</small></div><button class='alt sm' onclick='invite()'>Share</button></div></div><h2>Spending this month</h2>";
+var ks=Object.keys(m).sort(function(a,b){return m[b]-m[a]});
+if(!ks.length)h+="<div class='note'>Your spending breakdown shows up here after your first payment.</div>";
+else{h+="<div class='list' style='padding:6px 15px 10px'><div class='item' style='padding:10px 0'><b>Total paid</b><b>"+fmt(tot)+"</b></div>";ks.forEach(function(k){h+="<div class='meter'><div class='row'><span>"+k+"</span><span>"+fmt(m[k])+"</span></div><div class='bar'><i style='width:"+Math.round(m[k]/tot*100)+"%'></i></div></div>"});h+="</div>"}
+return h}
+var _vh=viewHome;viewHome=function(){var h=_vh();return h.replace("<h2>Activity</h2>",extras()+"<h2>Activity</h2>").replace("<div class=\"foot\">","<button class='alt' style='margin-top:12px' onclick='openHist()'>See all activity</button><div class=\"foot\">")};
+})();
+/* ---- v3: tabs, settings, category services ---- */
+(function(){
+APP_NAME="RAJ.pay (Digital Bharat)";
+var TAB="home",NAV={en:["Home","Pay","Services","History","Settings"],hi:["होम","पेमेंट","सेवाएँ","इतिहास","सेटिंग"]};
+function L(i){return NAV[S.lang==="hi"?"hi":"en"][i]}
+function applyTheme(){var t=S.theme;if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);else document.documentElement.removeAttribute("data-theme")}
+var _b=brand;brand=function(){var h=_b();if(S.kyc&&S.step!=="otp"&&S.step!=="kyc"&&!LOCKED)h=h.replace("</div>","<button class='gear' aria-label='Settings' onclick='openSettings()'>⚙️</button></div>");return h};
+var _vh=viewHome;
+function secs(){var h=_vh(),p=h.split("<h2>"),M={};for(var i=1;i<p.length;i++){var t=p[i].slice(0,p[i].indexOf("</h2>"));if(!M[t])M[t]="<h2>"+p[i]}return{top:p[0],M:M}}
+function sec(t,tiles,note){return"<h2>"+t+"</h2><div class='tiles'>"+tiles+"</div>"+(note?"<p style='font-size:13px;margin-top:8px'>"+note+"</p>":"")}
+function sv(ic,col,n,l){return tile(ic,col,n,"openSvc('"+n+"','"+l+"')")}
+function svcHtml(){var I=function(i){return tile(ICONS[i],COLS[i],BILLS[i][0],"openBill("+i+")")},ott="",up="",ra="";
+OTT.forEach(function(o,i){ott+=tile(o[1],o[2],o[0],"openOtt("+i+")")});
+PARTNERS.forEach(function(x,i){var t=tile(x[0].charAt(0),COLS[(i+2)%COLS.length],x[0],"pc("+i+")");if(x[1]==="UPI")up+=t;else ra+=t});
+return sec("Recharge and bills",tile("📱",COLS[0],"Mobile recharge","openRecharge()")+I(1)+I(2)+I(3)+I(4)+sv("📶",COLS[7],"Postpaid mobile bill","Mobile number"))+
+sec("Travel and transport",I(5)+sv("🚇",COLS[1],"Metro card top-up","Card number")+sv("🚆",COLS[2],"Train or bus ticket","Booking reference")+sv("🚦",COLS[9],"Traffic challan","Challan number")+sv("🅿️",COLS[5],"Parking pass","Vehicle number"))+
+sec("Entertainment and games",ott+I(8))+
+sec("Money and insurance",tile("💰",COLS[3],"Get a loan","openLoan()")+I(0)+sv("💳",COLS[4],"Credit card bill","Card number"))+
+sec("Education and government",I(6)+I(7)+sv("🏛️",COLS[2],"Local body tax","Property or account ID")+sv("📄",COLS[8],"Government fees","Reference number"))+
+sec("Linked apps: UPI",up)+sec("Linked apps: recharge and bills",ra,"Letter badges stand in for each app’s logo. Official logos need each company’s permission.")}
+window.pc=function(i){toast(PARTNERS[i][0]+": connecting needs the partner’s approval in this prototype.")};
+window.go=function(k){TAB=k;render();window.scrollTo(0,0)};
+window.openSvc=function(n,l){SH={mode:"svc",n:n,l:l,err:""};render()};
+window.paySvc=function(){var id=$("sid").value.trim(),a=Math.round(parseFloat($("sam").value||"0")*100),e=!id?"Enter "+SH.l.toLowerCase()+".":checkSpend(a);if(e){$("sve").textContent=e;return}if(spend(SH.n+" "+(id.length>4?"••••"+id.slice(-4):id),a))closeSheet()};
+window.openSettings=function(){SH={mode:"settings",err:""};render()};
+window.setLang=function(){S.lang=S.lang==="hi"?"en":"hi";save();render()};
+window.cycTheme=function(){var o=["auto","light","dark"],n=o[(o.indexOf(S.theme||"auto")+1)%3];S.theme=n;save();applyTheme();toast("Theme: "+n)};
+function sr(t,s,b,f){return"<div class='item' style='align-items:center'><div>"+t+"<small>"+s+"</small></div><button class='alt sm' onclick=\""+f+"\">"+b+"</button></div>"}
+function settingsSheet(){var h="<div class='panel'><h2 style='margin-top:0'>"+L(4)+"</h2><div class='list'><div class='item' style='align-items:center;justify-content:flex-start'><span class='ico' style='background:var(--teal);color:var(--teal-ink)'>"+esc(S.kyc.name.charAt(0).toUpperCase())+"</span><div><b>"+esc(S.kyc.name)+"</b><small>ID ending "+esc(S.kyc.last4)+"</small></div></div></div>";
+h+="<h2>Account</h2><div class='list'>"+sr("Security","App lock and payment confirmation","Open","openSec()")+sr("Bank account",S.bank?"Linked":"Not linked","Open","openBank()")+sr("Upgrade to Full-KYC","₹20,00,000 balance, no monthly limits","Upgrade","openUpgrade()")+"</div>";
+h+="<h2>Preferences</h2><div class='list'>"+sr("Language",S.lang==="hi"?"हिन्दी":"English",S.lang==="hi"?"English":"हिन्दी","setLang()")+sr("Theme",S.theme||"auto","Change","cycTheme()")+"</div>";
+return h+(secs().M["Your limits"]||"")+"<div class='foot'><a onclick='resetDemo()'>Reset demo</a></div><button class='alt' style='margin-top:14px' onclick='closeSheet()'>Close</button></div>"}
+var _v3=viewSheet2;viewSheet2=function(){var m=SH.mode;if(m==="settings")return settingsSheet();if(m==="svc")return"<div class='panel'><h2 style='margin-top:0'>"+esc(SH.n)+"</h2><p>Prototype: the bill payment network is simulated.</p><label for='sid'>"+esc(SH.l)+"</label><input id='sid' autocomplete='off'><label for='sam'>Amount (₹)</label><input id='sam' inputmode='decimal'><p class='err' id='sve'></p><button onclick='paySvc()'>Pay from wallet</button><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Cancel</button></div>";return _v3()};
+function recent(){var h="";S.ledger.slice(0,5).forEach(function(e){var cr=e.type==="load"||e.type==="cashback";h+="<div class='item'><div>"+esc(e.note)+"<small>"+new Date(e.ts).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"</small></div><span class='"+(cr?"cr":"dr")+"'>"+(cr?"+":"")+fmt(e.amt)+"</span></div>"});return"<h2>Recent activity</h2><div class='list'>"+(h||"<div class='item'><span>No activity yet. Add money to start.</span></div>")+"</div><button class='alt' style='margin-top:10px' onclick='go(\"hist\")'>See all activity</button>"}
+function histTab(){var h="<h2>All activity</h2><input id='hqi' type='search' placeholder='Search payments' aria-label='Search payments' value='"+esc(HF.q)+"' oninput='hq(this.value)'><div class='chips'>";[["all","All"],["paid","Paid"],["added","Added"],["cashback","Cashback"]].forEach(function(f){h+="<button class='sm"+(HF.t===f[0]?"":" alt")+"' onclick='hf(\""+f[0]+"\")'>"+f[1]+"</button>"});return h+"</div><div class='list' id='hl' style='margin-top:12px'>"+histRows()+"</div>"}
+function payTab(M){return"<div class='acts'><button onclick='openLoad()'>Add money</button><button onclick='openScan()'>Scan and pay</button></div><h2>Quick pay</h2><div class='tiles'>"+tile("📱",COLS[0],"Mobile recharge","openRecharge()")+tile(ICONS[1],COLS[1],"Electricity","openBill(1)")+tile(ICONS[5],COLS[5],"FASTag","openBill(5)")+"</div>"+(M["Pay at a merchant"]||"")}
+function nav(){var ic=["🏠","💳","🧩","🕘"],h="<nav class='bn' aria-label='Main'>";["home","pay","svc","hist"].forEach(function(k,i){h+="<button class='"+(TAB===k?"on":"")+"' onclick='go(\""+k+"\")'><span aria-hidden='true'>"+ic[i]+"</span>"+L(i)+"</button>"});return h+"</nav>"}
+viewHome=function(){var s=secs(),b;
+if(TAB==="home")b=s.top+(s.M["Rewards"]||"")+(s.M["Spending this month"]||"")+recent();
+else{b=brand()+"<p style='margin-bottom:12px'>Balance <b>"+fmt(S.balance)+"</b></p>";b+=TAB==="pay"?payTab(s.M):TAB==="svc"?svcHtml():histTab()}
+return b+nav()};
+applyTheme();
+})();
+/* ---- v4: linked apps (own logos, social), budget, reminders, split ---- */
+(function(){
+var APPS=[["BHIM","Payment apps","#f97316"],["PhonePe","Payment apps","#5f259f"],["Google Pay","Payment apps","#1a73e8"],["Paytm","Payment apps","#00b9f1"],["Airtel Thanks","Recharge and bills apps","#e40000"],["MyJio","Recharge and bills apps","#0a3a9c"],["YouTube","Social and video apps","#dc2626"],["Instagram","Social and video apps","#c026d3"],["Facebook","Social and video apps","#1d4ed8"],["Telegram","Social and video apps","#0284c7"]];
+function st(){S.logos=S.logos||{};S.linked=S.linked||{};S.rem=S.rem||[]}
+function ic(i,big){var a=APPS[i],lg=S.logos[a[0]],z=big?"width:56px;height:56px;":"";return"<span class='ico' style='"+z+"background:"+a[2]+"'>"+(lg?"<img alt='' src='"+lg+"' style='width:100%;height:100%;border-radius:14px;object-fit:cover'>":a[0].charAt(0))+"</span>"}
+function at(i){var a=APPS[i],ln=S.linked[a[0]];return"<button class='tile' onclick='openApp("+i+")'>"+ic(i)+a[0]+"<small style='font-weight:400;color:"+(ln?"var(--ok)":"var(--mute)")+"'>"+(ln?"Linked":"Not linked")+"</small></button>"}
+function sec2(t,x,n){return"<h2>"+t+"</h2><div class='tiles'>"+x+"</div>"+(n?"<p style='font-size:13px;margin-top:8px'>"+n+"</p>":"")}
+function appsHtml(){var c={},o=[];APPS.forEach(function(a,i){if(!c[a[1]]){c[a[1]]="";o.push(a[1])}c[a[1]]+=at(i)});return o.map(function(k,j){return sec2("Linked apps: "+k,c[k],j===o.length-1?"Tap an app to link it. Add each app’s official logo yourself from your own files, because logos need each company’s permission.":"")}).join("")}
+function toolsHtml(){return sec2("Smart tools",tile("🎯","#b45309","Monthly budget","openBudget()")+tile("⏰","#0e7490","Bill reminders","openRem()")+tile("🧮","#4338ca","Split a bill","openSplit()"))}
+window.openApp=function(i){SH={mode:"app",ai:i,err:""};render()};
+window.tglApp=function(i){var n=APPS[i][0];S.linked[n]=!S.linked[n];save();render();toast(n+(S.linked[n]?" linked.":" unlinked."))};
+window.rmLogo=function(i){delete S.logos[APPS[i][0]];save();render()};
+window.logoPick=function(i){var f=$("lgf").files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("Choose an image file.");return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=96;var x=c.getContext("2d"),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);S.logos[APPS[i][0]]=c.toDataURL("image/png");save();render()};im.onerror=function(){toast("Couldn’t read that image.")};im.src=r.result};r.readAsDataURL(f)};
+function copyTxt(t,m){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast(m)},function(){toast("Couldn’t copy.")});else toast("Couldn’t copy.")}
+window.shareApp=function(i){var n=APPS[i][0],t="Join me on RAJ.pay (Digital Bharat), a simple wallet for everyday payments.",u=location.href,url=n==="Telegram"?"https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t):n==="Facebook"?"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u):"";
+if(url){var w=null;try{w=window.open(url,"_blank")}catch(e){}if(w){w.opener=null;return}}copyTxt(t+" "+u,"Invite copied. Paste it in "+n+".")};
+function appSheet(){var i=SH.ai,a=APPS[i],ln=S.linked[a[0]],lg=S.logos[a[0]];return"<div class='panel'><h2 style='margin-top:0'>"+a[0]+"</h2><div style='display:flex;gap:14px;align-items:center;margin-bottom:12px'>"+ic(i,1)+"<div><b>"+a[0]+"</b><small style='display:block;color:var(--mute)'>"+a[1]+" · "+(ln?"Linked":"Not linked")+"</small></div></div><p>Prototype: linking is simulated. No data is shared with the app.</p><button onclick='tglApp("+i+")'>"+(ln?"Unlink":"Link this app")+"</button>"+(a[1].indexOf("Social")===0?"<button class='alt' style='margin-top:8px' onclick='shareApp("+i+")'>Share invite on "+a[0]+"</button>":"")+"<label for='lgf'>App logo</label><input id='lgf' type='file' accept='image/*' onchange='logoPick("+i+")'><p style='font-size:13px;margin-top:6px'>Pick the logo from your own files. It stays on this device.</p>"+(lg?"<button class='alt sm' onclick='rmLogo("+i+")'>Remove logo</button>":"")+"<button class='alt' style='margin-top:14px' onclick='closeSheet()'>Close</button></div>"}
+/* budget */
+window.openBudget=function(){SH={mode:"budget",err:""};render()};
+window.saveBudget=function(){var v=Math.round(parseFloat($("bgi").value||"0")*100);S.budget=v>0?v:0;save();closeSheet()};
+function budgetCard(){var n=Date.now(),sp=0,b=S.budget;S.ledger.forEach(function(e){if(e.type==="spend"&&mk(e.ts)===mk(n))sp+=e.amt});
+if(!b)return"<h2>Monthly budget</h2><div class='list'><div class='item'><div>Set a spending goal<small>Get a nudge before you overspend.</small></div><button class='sm' onclick='openBudget()'>Set</button></div></div>";
+var p=Math.round(sp/b*100);return"<h2>Monthly budget</h2><div class='meter'><div class='row'><span>"+fmt(sp)+" of "+fmt(b)+"</span><span>"+p+"%</span></div><div class='bar'><i style='width:"+Math.min(100,p)+"%'></i></div></div><p style='font-size:13px'>"+(sp>b?"You are over budget by "+fmt(sp-b)+".":sp>=b*.8?"Almost there: "+fmt(b-sp)+" left.":fmt(b-sp)+" left this month.")+" <a onclick='openBudget()' style='text-decoration:underline;cursor:pointer'>Change</a></p>"}
+/* reminders */
+window.openRem=function(){SH={mode:"rem",err:""};render()};
+window.addRem=function(){var n=$("rn").value.trim(),d=parseInt($("rd").value,10);if(!n||!(d>=1&&d<=28)){$("rme").textContent="Enter a name and a due day from 1 to 28.";return}S.rem.push({n:n.slice(0,40),d:d});save();render()};
+window.delRem=function(i){S.rem.splice(i,1);save();render()};
+function left(d){var t=new Date(),td=t.getDate(),dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return d>=td?d-td:dim-td+d}
+function when(d){var k=left(d);return k===0?"Due today":k===1?"Due tomorrow":"Due in "+k+" days"}
+function remCard(){var r=S.rem.slice().sort(function(a,b){return left(a.d)-left(b.d)}).slice(0,3),h="";r.forEach(function(x){h+="<div class='item'><div>"+esc(x.n)+"<small>"+when(x.d)+"</small></div><button class='alt sm' onclick='openRem()'>Manage</button></div>"});return"<h2>Bill reminders</h2><div class='list'>"+(h||"<div class='item'><div>No reminders yet<small>Never miss a due date.</small></div><button class='sm' onclick='openRem()'>Add</button></div>")+"</div>"}
+/* split */
+window.openSplit=function(){SH={mode:"split",err:""};render()};
+function splitTxt(){var t=parseFloat($("spt").value||"0"),n=parseInt($("spn").value||"0",10);return t>0&&n>=2?"Split "+fmt(Math.round(t*100))+" between "+n+" people: "+fmt(Math.round(t*100/n))+" each.":""}
+window.calcSplit=function(){$("spr").textContent=splitTxt()||"Enter the total and the number of people."};
+window.shareSplit=function(){var t=splitTxt();if(!t){calcSplit();return}t+=" Shared from RAJ.pay (Digital Bharat).";if(navigator.share)navigator.share({text:t}).catch(function(){});else copyTxt(t,"Copied. Paste it in your group chat.")};
+var _v4=viewSheet2;viewSheet2=function(){var m=SH.mode;st();
+if(m==="app")return appSheet();
+if(m==="budget")return"<div class='panel'><h2 style='margin-top:0'>Monthly budget</h2><p>Set how much you want to spend each month. Enter 0 to clear it.</p><label for='bgi'>Budget (₹)</label><input id='bgi' inputmode='decimal' value='"+(S.budget?S.budget/100:"")+"'><button style='margin-top:12px' onclick='saveBudget()'>Save</button><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Cancel</button></div>";
+if(m==="rem"){var l="";S.rem.forEach(function(x,i){l+="<div class='item'><div>"+esc(x.n)+"<small>Day "+x.d+" of every month · "+when(x.d)+"</small></div><button class='alt sm' onclick='delRem("+i+")'>Remove</button></div>"});return"<div class='panel'><h2 style='margin-top:0'>Bill reminders</h2>"+(l?"<div class='list'>"+l+"</div>":"<p>No reminders yet.</p>")+"<label for='rn'>Bill name</label><input id='rn' placeholder='Electricity' autocomplete='off'><label for='rd'>Due day of month (1 to 28)</label><input id='rd' inputmode='numeric'><p class='err' id='rme'></p><button onclick='addRem()'>Add reminder</button><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Close</button></div>"}
+if(m==="split")return"<div class='panel'><h2 style='margin-top:0'>Split a bill</h2><p>Work out each person’s share and send it to your group. This only calculates. It doesn’t move money.</p><label for='spt'>Total bill (₹)</label><input id='spt' inputmode='decimal' oninput='calcSplit()'><label for='spn'>People</label><input id='spn' inputmode='numeric' value='2' oninput='calcSplit()'><div class='note' style='margin-top:12px' id='spr'>Enter the total and the number of people.</div><button onclick='shareSplit()'>Share split</button><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Close</button></div>";
+return _v4()};
+var _vh=viewHome;viewHome=function(){st();var h=_vh();
+h=h.replace("<h2>Recent activity</h2>",budgetCard()+remCard()+"<h2>Recent activity</h2>");
+var a=h.indexOf("<h2>Linked apps: UPI</h2>"),b=h.indexOf("<nav");if(a>-1&&b>a)h=h.slice(0,a)+toolsHtml()+appsHtml()+h.slice(b);return h};
+})();
+/* ---- v5: refer 5 friends, cashback progress ---- */
+(function(){
+window.openRefer=function(){SH={mode:"refer",err:""};render()};
+window.addFriend=function(){var n=$("rfn").value.trim();if(!n){$("rfe").textContent="Enter your friend’s name.";return}S.refs=S.refs||[];S.refs.push(n.slice(0,30));var m="";
+if(S.refs.length>=5&&!S.refPaid){if(S.balance+1000<=LIM.bal){S.balance+=1000;S.refPaid=true;S.ledger.unshift({id:"L"+(S.seq++),type:"cashback",amt:1000,after:S.balance,ts:Date.now(),note:"Referral reward"});m="5 friends joined. ₹10 cashback added!"}else m="5 friends joined. Make room in your wallet to receive the ₹10."}
+save();render();if(m)toast(m)};
+function referSheet(){var r=S.refs||[],n=Math.min(5,r.length),l="";r.forEach(function(x){l+="<div class='item'><span>"+esc(x)+"</span><span class='cr'>Joined</span></div>"});
+return"<div class='panel'><h2 style='margin-top:0'>Refer and earn</h2><p>Refer 5 friends and get ₹10 cashback. One friend alone doesn’t earn it, you need all 5. The reward is paid once.</p><div class='meter'><div class='row'><span>"+n+" of 5 friends joined</span><span>"+(S.refPaid?"₹10 earned":"₹10 reward")+"</span></div><div class='bar'><i style='width:"+n*20+"%'></i></div></div><button onclick='invite()'>Share my invite</button>"+(l?"<div class='list' style='margin-top:12px'>"+l+"</div>":"")+"<div class='note' style='margin-top:14px'>Prototype: there is no server to see who joins, so add a friend by hand to try it.</div><label for='rfn'>Friend’s name</label><input id='rfn' autocomplete='off'><p class='err' id='rfe'></p><button class='alt' onclick='addFriend()'>Add a friend who joined</button><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Close</button></div>"}
+function cbCard(){var c=S.cbPaid||0;return"<h2>D Coins</h2><div class='meter'><div class='row'><span>Pay "+fmt(1000000-c)+" more</span><span>50 D Coins</span></div><div class='bar'><i style='width:"+Math.round(c/10000)+"%'></i></div></div><p style='font-size:13px'>You get 50 D Coins for every ₹10,000 you pay. You have <b>"+(S.coins||0)+" D Coins</b>.</p>"}
+var _v5=viewSheet2;viewSheet2=function(){return SH.mode==="refer"?referSheet():_v5()};
+var _vh=viewHome;viewHome=function(){var h=_vh(),n=Math.min(5,(S.refs||[]).length);
+h=h.replace("Invite friends<small>","Refer 5 friends, earn ₹10<small>"+n+" of 5 joined · ").replace("<button class='alt sm' onclick='invite()'>Share</button>","<button class='alt sm' onclick='openRefer()'>Refer</button>").replace("<h2>Spending this month</h2>",cbCard()+"<h2>Spending this month</h2>");return h};
+})();
+/* ---- v6: security center, coin icon, payment-app look ---- */
+(function(){
+var REV=false,COIN="<svg width='16' height='16' viewBox='0 0 24 24' aria-hidden='true' style='vertical-align:-3px'><circle cx='12' cy='12' r='10' fill='#f59e0b' stroke='#b45309' stroke-width='2'/><text x='12' y='16.5' text-anchor='middle' font-size='12' font-weight='700' fill='#7c2d12' font-family='sans-serif'>D</text></svg>";
+function X(){S.sx=S.sx||{};if(!S.sx.log)S.sx.log=[];return S.sx}
+function slog(t){var x=X();x.log.unshift({t:t,ts:Date.now()});if(x.log.length>30)x.log.length=30;save()}
+var _cs=checkSecret;checkSecret=function(cb){var f=S.fails||0;_cs(function(){slog("Confirmed with your "+LK(S.sec.t));cb()});setTimeout(function(){if((S.fails||0)>f)slog("Wrong "+LK(S.sec.t)+" entered")},500)};
+var _sp=spend;spend=function(){var b=S.ledger.length,r=_sp.apply(this,arguments);if(r&&S.ledger.length>b&&S.ledger[0].type==="spend")slog("Payment of "+fmt(S.ledger[0].amt));return r};
+var FZ="Your wallet is frozen. Unfreeze it in the Security center.";
+var _ck=check;check=function(a){return X().frozen?FZ:_ck(a)};
+var _cks=checkSpend;checkSpend=function(p){var x=X();if(x.frozen)return FZ;var e=_cks(p);if(e)return e;if(x.lim&&spendSums().d+p>x.lim)return"This would cross your own daily limit of "+fmt(x.lim)+". Change it in the Security center.";return""};
+document.addEventListener("visibilitychange",function(){if(document.hidden&&S.sec&&X().bg!==false&&S.step==="home"){LOCKED=true;REV=false;render()}});
+function guard(fn,weak){if(weak&&S.sec)askAuth(function(){fn();window.openSx()});else{fn();window.openSx()}}
+window.openSx=function(){SH={mode:"sx",err:""};render()};
+window.sxT=function(k){var x=X();
+if(k==="strict"){if(!S.sec){toast("Set an app lock first.");return}guard(function(){x.strict=!x.strict;save();slog("Confirm every payment: "+(x.strict?"on":"off"))},x.strict)}
+else if(k==="bg")guard(function(){x.bg=x.bg===false;save()},x.bg!==false);
+else if(k==="hide"){x.hide=!x.hide;REV=false;save();openSx()}
+else if(k==="freeze"){if(x.frozen)guard(function(){x.frozen=false;save();slog("Wallet unfrozen")},true);else{x.frozen=true;save();slog("Wallet frozen");openSx()}}
+else if(k==="idle"){var o=[30000,60000,300000],c=x.idle||60000,n=o[(o.indexOf(c)+1)%3];guard(function(){x.idle=n;save();armIdle()},n>c)}};
+window.sxLim=function(){var x=X(),v=Math.round(parseFloat($("sxl").value||"0")*100);if(v<0||isNaN(v))return;guard(function(){x.lim=v>0?v:0;save();slog(v>0?"Own daily limit set to "+fmt(v):"Own daily limit removed")},!!x.lim&&(!v||v>x.lim))};
+window.lockNow=function(){if(!S.sec){toast("Set an app lock first.");openSec();return}SH={mode:null,orderId:null,err:""};LOCKED=true;REV=false;render()};
+window.revBal=function(){REV=true;render();setTimeout(function(){REV=false;if(!SH.mode)render()},6000)};
+function score(){var x=X();return[!!S.sec,!!S.bio,!!x.strict,x.bg!==false,!!x.lim,!!x.hide].filter(Boolean).length}
+function tg(t,s,b,f,on){return"<div class='item' style='align-items:center'><div>"+t+"<small>"+s+"</small></div><button class='sm"+(on?"":" alt")+"' onclick=\""+f+"\">"+b+"</button></div>"}
+function sxSheet(){var x=X(),sc=score(),lab=sc>=5?"Very strong":sc>=3?"Good":"Basic",l="",id=x.idle||60000;
+x.log.slice(0,8).forEach(function(e){l+="<div class='item'><div>"+esc(e.t)+"<small>"+new Date(e.ts).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"</small></div></div>"});
+return"<div class='panel'><h2 style='margin-top:0'>Security center</h2><div class='meter'><div class='row'><span>Protection: <b>"+lab+"</b></span><span>"+sc+" of 6</span></div><div class='bar'><i style='width:"+Math.round(sc/6*100)+"%'></i></div></div><div class='list'>"+
+tg("App lock and fingerprint",S.sec?"On ("+LK(S.sec.t)+(S.bio?", fingerprint or face":"")+")":"Off. Set a PIN, password or pattern",S.sec?"Change":"Set up","openSec()",!!S.sec)+
+tg("Confirm every payment","Ask for your "+(S.sec?LK(S.sec.t):"PIN")+" on all payments, not just ₹2,000 and above",x.strict?"On":"Off","sxT('strict')",!!x.strict)+
+tg("Lock when you leave the app","Hides your wallet when you switch apps",x.bg!==false?"On":"Off","sxT('bg')",x.bg!==false)+
+tg("Auto-lock after","Locks after you stop using the app",id===30000?"30 sec":id===300000?"5 min":"1 min","sxT('idle')",true)+
+tg("Hide balance","Shows dots until you tap the balance",x.hide?"On":"Off","sxT('hide')",!!x.hide)+
+tg("Freeze wallet","Blocks all payments and add money until you unfreeze",x.frozen?"Frozen":"Off","sxT('freeze')",!!x.frozen)+
+"</div><label for='sxl'>My own daily payment limit (₹, 0 to remove)</label><input id='sxl' inputmode='decimal' value='"+(x.lim?x.lim/100:"")+"'><button class='alt' style='margin-top:8px' onclick='sxLim()'>Save limit</button><button style='margin-top:10px' onclick='lockNow()'>Lock now</button><div class='note' style='margin-top:14px'>Never share your PIN or OTP. This wallet never asks for it to receive money, and scanning a payment QR only sends money out. Lowering protection asks for your "+(S.sec?LK(S.sec.t):"PIN")+" first.</div><h2>Security log</h2><div class='list'>"+(l||"<div class='item'><span>No activity yet.</span></div>")+"</div><button class='alt' style='margin-top:14px' onclick='closeSheet()'>Close</button></div>"}
+var _v6=viewSheet2;viewSheet2=function(){var m=SH.mode;if(m==="sx")return sxSheet();var h=_v6();if(m==="settings")h=h.replace("<h2>Account</h2><div class='list'>","<h2>Account</h2><div class='list'><div class='item' style='align-items:center'><div>🔐 Security center<small>Protection score, limits, freeze, log</small></div><button class='sm' onclick='openSx()'>Open</button></div>");return h};
+var _vh=viewHome;viewHome=function(){var x=X();STEP=(x.strict&&S.sec)?100:200000;var h=_vh(),bal=fmt(S.balance);
+h=h.replace(/<b>(\d+) D Coins<\/b>/,"<b>"+COIN+" $1 D Coins</b>").replace("<h2>D Coins</h2>","<h2>"+COIN+" D Coins</h2>").replace("<span>50 D Coins</span>","<span>"+COIN+" 50 D Coins</span>");
+var qa="<div class='qa'>"+[["📷","Scan","openScan()"],["➕","Add money","openLoad()"],["📱","Recharge","openRecharge()"],["🧾","Bills","go(\"svc\")"]].map(function(q){return"<button onclick='"+q[2]+"'><span class='ico' style='background:var(--surface);border:1px solid var(--line);border-radius:50%'>"+q[0]+"</span>"+q[1]+"</button>"}).join("")+"</div><p class='trust'>"+(x.frozen?"❄️ Wallet frozen. ":S.sec?"🔒 App lock on. ":"🔓 Not protected yet. ")+"<a onclick='openSx()'>Security center</a></p>";
+h=h.replace("<div class=\"acts\"><button onclick=\"openLoad()\">Add money</button><button onclick=\"openScan()\">Scan and pay</button></div>",qa);
+if(x.hide&&!REV)h=h.replace("<div class=\"big\">"+bal+"</div>","<div class=\"big\" role=\"button\" tabindex=\"0\" aria-label=\"Show balance\" onclick=\"revBal()\" style=\"cursor:pointer\">₹ ••••</div>").replace("Room left: "+fmt(LIM.bal-S.balance),"Tap balance to show").replace("Balance <b>"+bal+"</b>","Balance <b>₹ ••••</b>");
+return h};
+})();
+/* ---- v7: draw-a-character pattern pad (5x5 dots) ---- */
+(function(){
+var G=5,SZ=260,SP=52,OFF=26,drawing=false,path=[],last=null,_e=entryHtml;
+function pos(e){var r=$("pad").getBoundingClientRect();return[(e.clientX-r.left)*SZ/r.width,(e.clientY-r.top)*SZ/r.height]}
+function hit(x,y){var c=Math.round((x-OFF)/SP),r=Math.round((y-OFF)/SP);if(c<0||r<0||c>=G||r>=G)return-1;var dx=x-(OFF+c*SP),dy=y-(OFF+r*SP);return dx*dx+dy*dy<=22*22?r*G+c:-1}
+function upd(){var el=$("sv");if(!el)return;el.value=path.map(function(i){return String.fromCharCode(97+i)}).join("");$("pl").setAttribute("points",path.map(function(i){return(OFF+(i%G)*SP)+","+(OFF+Math.floor(i/G)*SP)}).join(" "));for(var i=0;i<G*G;i++)$("dt"+i).setAttribute("fill",path.indexOf(i)>=0?"var(--teal)":"var(--line)");$("pd").textContent=path.length?path.length+" dots":""}
+function add(i){if(i<0||path[path.length-1]===i||path.length>=40)return;path.push(i);upd()}
+clearPp=function(){path=[];upd()};
+entryHtml=function(t){if(t==="pin")return _e(t);path=[];var h="<input id='sv' type='hidden'><div id='pd' style='height:22px;text-align:center;font-size:13px;color:var(--mute)' aria-live='polite'></div><svg id='pad' viewBox='0 0 260 260' width='100%' style='max-width:300px;display:block;margin:0 auto;touch-action:none;background:var(--surface);border:1.5px solid var(--line);border-radius:20px' role='img' aria-label='Pattern pad. Drag across the dots to draw a letter or shape.'>";
+for(var i=0;i<G*G;i++)h+="<circle id='dt"+i+"' cx='"+(OFF+(i%G)*SP)+"' cy='"+(OFF+Math.floor(i/G)*SP)+"' r='9' fill='var(--line)'/>";
+return h+"<polyline id='pl' points='' fill='none' stroke='var(--saf)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' opacity='.85'/></svg><p style='font-size:13px;text-align:center;margin:8px 0 0'>Draw a letter or shape by dragging across the dots. Use at least 6 dots.</p><button class='alt sm' style='margin:10px auto 0;display:block' onclick='clearPp()'>Clear</button>"};
+document.addEventListener("pointerdown",function(e){var p=e.target.closest&&e.target.closest("#pad");if(!p)return;drawing=true;try{p.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();last=pos(e);add(hit(last[0],last[1]))});
+document.addEventListener("pointermove",function(e){if(!drawing||!$("pad"))return;var q=pos(e),dx=q[0]-last[0],dy=q[1]-last[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/6));for(var k=1;k<=n;k++)add(hit(last[0]+dx*k/n,last[1]+dy*k/n));last=q});
+["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){drawing=false})});
+if(S.sec&&S.sec.t==="pattern"&&S.sec.g!==3){S.sec=null;S.bio=null;save();setTimeout(function(){toast("Pattern lock was upgraded. Please set it again.")},500)}
+})();
+/* ---- v8: more lock types, risk OTP, international pay, DD card ---- */
+(function(){
+var LKN={pin:"PIN",pin4:"4-digit PIN",pin8:"8-digit PIN",pass:"password",pattern:"pattern",dots3:"3x3 pattern"};
+window.LK=function(t){return LKN[t]||"lock"};
+function lg(t){S.sx=S.sx||{};(S.sx.log=S.sx.log||[]).unshift({t:t,ts:Date.now()});if(S.sx.log.length>30)S.sx.log.length=30;save()}
+/* lock types */
+var _en=entryHtml;entryHtml=function(t){
+if(t==="pin4"||t==="pin8"){var n=t==="pin4"?4:8;return"<input id='sv' type='password' inputmode='numeric' maxlength='"+n+"' autocomplete='off' placeholder='"+n+"-digit PIN'>"}
+if(t==="pass")return"<input id='sv' type='password' autocomplete='off' placeholder='8+ characters, letters and numbers'>";
+if(t==="dots3"){var h="<input id='sv' type='hidden'><div id='pd' style='height:26px;text-align:center;letter-spacing:4px' aria-live='polite'></div><div style='display:grid;grid-template-columns:repeat(3,64px);gap:12px;justify-content:center'>";for(var i=1;i<=9;i++)h+="<button class='alt' style='width:64px;height:64px;border-radius:50%;padding:0' onclick='pp("+i+")' aria-label='Dot "+i+"'>"+i+"</button>";return h+"</div><button class='alt sm' style='margin:10px auto 0;display:block' onclick='$(\"sv\").value=\"\";$(\"pd\").textContent=\"\"'>Clear</button>"}
+return _en(t)};
+window.secT=function(t){SH.t=t;$("sx").innerHTML=entryHtml(t)+"<button style='margin-top:12px' onclick='saveSec()'>Save lock</button>"};
+function weak(v){return/^(\d)\1+$/.test(v)||"01234567890".indexOf(v)>=0||"09876543210".indexOf(v)>=0}
+var _ss=saveSec;saveSec=function(){var v=$("sv").value,t=SH.t,m=$("sErr"),e="";
+if(t==="pin4"&&!/^\d{4}$/.test(v))e="PIN must be 4 digits.";
+else if(t==="pin8"&&!/^\d{8}$/.test(v))e="PIN must be 8 digits.";
+else if(t==="pass"&&!(v.length>=8&&/[A-Za-z]/.test(v)&&/\d/.test(v)))e="Password needs 8 or more characters with letters and numbers.";
+else if(t==="dots3"&&v.length<4)e="Connect at least 4 dots.";
+else if(/^pin/.test(t||"")&&weak(v))e="That PIN is too easy to guess. Avoid repeats like 1111 and runs like 1234.";
+if(e){m.textContent=e;return}_ss()};
+/* risk-based OTP */
+var PEND2=null,RK=null;
+function askOtp(cb){PEND2=cb;SH={mode:"otp2",err:""};render()}
+window.otp2=function(){if($("o2").value.trim()==="123456"){var cb=PEND2;PEND2=null;closeSheet();lg("Extra OTP check passed");if(cb)cb()}else $("o2e").textContent="That code isn’t right. Demo code: 123456."};
+var _sp=spend;spend=function(n,p){var hr=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",hourCycle:"h23"}).format(Date.now()),risky=p>=1000000||hr<5||/^International/.test(n);
+if(risky&&!SYNC&&!(RK&&RK.n===n&&RK.p===p&&Date.now()<RK.u)&&!checkSpend(p)){askOtp(function(){RK={n:n,p:p,u:Date.now()+120000};spend(n,p)});return false}return _sp.apply(this,arguments)};
+/* international pay */
+var FX={USD:["US Dollar",88],EUR:["Euro",96],GBP:["British Pound",112],AED:["UAE Dirham",24],SGD:["Singapore Dollar",66],AUD:["Australian Dollar",58],CAD:["Canadian Dollar",64],JPY:["Japanese Yen",.58],CNY:["Chinese Yuan",12.4],SAR:["Saudi Riyal",23.5],THB:["Thai Baht",2.6],CHF:["Swiss Franc",100]};
+window.openIntl=function(){SH={mode:"intl",err:""};render()};
+function quote(){var c=$("ic").value,a=parseFloat($("ia").value||"0");if(!(a>0))return null;var i=a*FX[c][1];return{c:c,a:a,inr:Math.round(i*100),fee:Math.round(i*2)}}
+window.intlCalc=function(){var q=quote();$("iq").innerHTML=q?"<b>"+fmt(q.inr+q.fee)+"</b> in total<small style='display:block;color:var(--mute)'>"+fmt(q.inr)+" at 1 "+q.c+" = ₹"+FX[q.c][1]+", plus 2% currency fee "+fmt(q.fee)+"</small>":"Enter an amount to see the cost in rupees."};
+window.payIntl=function(){var q=quote(),mn=$("im").value.trim(),pm=$("ipm").value,c=S.card,e=$("ie");if(!mn){e.textContent="Enter the shop or merchant name.";return}if(!q){e.textContent="Enter an amount.";return}
+if(pm==="card"&&(!c||c.frozen||!c.intl)){e.textContent="Your card is frozen or international use is off.";return}
+if(spend("International: "+mn+" ("+q.a+" "+q.c+(pm==="card"?", card ••••"+c.last4:"")+")",q.inr+q.fee))closeSheet()};
+function intlSheet(){var o="";for(var k in FX)o+="<option value='"+k+"'>"+k+" · "+FX[k][0]+"</option>";
+return"<div class='panel'><h2 style='margin-top:0'>International pay</h2><p>Pay shops and services abroad in their own currency. Money goes to merchants only, not people.</p><label for='ic'>Currency</label><select id='ic' onchange='intlCalc()'>"+o+"</select><label for='ia'>Amount</label><input id='ia' inputmode='decimal' oninput='intlCalc()'><div class='note' style='margin-top:12px' id='iq'>Enter an amount to see the cost in rupees.</div><label for='im'>Shop or merchant</label><input id='im' autocomplete='off'><label for='ipm'>Pay with</label><select id='ipm'><option value='wallet'>Wallet</option>"+(S.card?"<option value='card'>"+CARDN+" ••••"+S.card.last4+"</option>":"")+"</select><p class='err' id='ie'></p><button onclick='payIntl()'>Pay</button><p style='font-size:13px;margin-top:8px'>Demo: rates are samples, not live. International payments always ask for an extra OTP.</p><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Cancel</button></div>"}
+/* DD card */
+var CARDN="डीडी राज कार्ड",CARDFEE=100000,CARDMIN=10000000;
+window.openCard=function(){SH={mode:"card",err:""};render()};
+function cardVis(){var c=S.card;return"<div style='background:linear-gradient(135deg,#1b2a49,#1e40af);color:#fff;border-radius:20px;padding:18px;margin:6px 0 14px;"+(c&&c.frozen?"filter:grayscale(1);opacity:.7;":"")+"'><div style='display:flex;justify-content:space-between;font-weight:700'><span>"+CARDN+"</span><span>RAJ.pay</span></div><div style='margin:26px 0 8px;letter-spacing:2px;font-size:18px'>•••• •••• •••• "+(c?c.last4:"••••")+"</div><div style='display:flex;justify-content:space-between;font-size:13px'><span>"+esc(S.kyc.name.toUpperCase())+"</span><span>VALID THRU "+(c?c.exp:"••/••")+"</span></div></div>"}
+window.getCard=function(){if(S.card||S.balance<CARDMIN)return;var go=function(){if(S.balance<CARDFEE)return;S.balance-=CARDFEE;S.ledger.unshift({id:"L"+(S.seq++),type:"fee",amt:CARDFEE,after:S.balance,ts:Date.now(),note:CARDN+" issue fee"});var b=new Uint16Array(1);crypto.getRandomValues(b);var d=new Date();S.card={last4:String(1000+b[0]%9000),exp:("0"+(d.getMonth()+1)).slice(-2)+"/"+String((d.getFullYear()+5)%100),frozen:false,intl:true};lg("Card issued");save();openCard();toast("Your card is ready.")};if(S.sec)askAuth(go);else go()};
+window.cardT=function(k){var c=S.card;c[k]=!c[k];lg((k==="frozen"?"Card ":"Card international use ")+(c[k]?(k==="frozen"?"frozen":"on"):(k==="frozen"?"unfrozen":"off")));save();openCard()};
+window.payCard=function(){var c=S.card,m=$("cm").value.trim(),a=Math.round(parseFloat($("ca").value||"0")*100),e=$("ce");if(c.frozen){e.textContent="Your card is frozen. Unfreeze it first.";return}if(!m||!(a>0)){e.textContent="Enter the merchant and an amount.";return}if(spend("Card ••••"+c.last4+" · "+m,a))closeSheet()};
+function cr(t,s,b,f,on){return"<div class='item' style='align-items:center'><div>"+t+"<small>"+s+"</small></div><button class='sm"+(on?"":" alt")+"' onclick=\""+f+"\">"+b+"</button></div>"}
+function cardSheet(){var c=S.card,h="<div class='panel'><h2 style='margin-top:0'>"+CARDN+"</h2>"+cardVis();
+if(!c){var ok=S.balance>=CARDMIN;h+="<p>Get the "+CARDN+" when your wallet holds ₹1,00,000 or more. The card costs ₹1,000, paid once from your wallet. Use it in shops, online and abroad.</p><div class='meter'><div class='row'><span>Wallet balance</span><span>"+fmt(S.balance)+" of ₹1,00,000</span></div><div class='bar'><i style='width:"+Math.min(100,Math.round(S.balance/CARDMIN*100))+"%'></i></div></div><button "+(ok?"":"disabled style='opacity:.5' ")+"onclick='getCard()'>Get card for ₹1,000</button>"+(ok?"":"<p style='font-size:13px;margin-top:8px'>Holding this much needs Full-KYC. Upgrade in Settings.</p>")}
+else h+="<div class='list'>"+cr("Freeze card","Stops all card payments",c.frozen?"Frozen":"Off","cardT('frozen')",c.frozen)+cr("International use","Pay in other currencies",c.intl?"On":"Off","cardT('intl')",c.intl)+"</div><h2>Pay with card</h2><label for='cm'>Merchant</label><input id='cm' autocomplete='off'><label for='ca'>Amount (₹)</label><input id='ca' inputmode='decimal'><p class='err' id='ce'></p><button onclick='payCard()'>Pay</button>";
+return h+"<button class='alt' style='margin-top:12px' onclick='closeSheet()'>Close</button></div>"}
+/* sheets and views */
+var _v8=viewSheet2;viewSheet2=function(){var m=SH.mode;
+if(m==="intl")return intlSheet();if(m==="card")return cardSheet();
+if(m==="otp2")return"<div class='panel'><h2 style='margin-top:0'>Extra security check</h2><p>This payment looks high risk (large, international or late at night). Enter the OTP sent to your mobile. Demo code: 123456.</p><label for='o2'>OTP</label><input id='o2' inputmode='numeric' maxlength='6' autocomplete='one-time-code'><p class='err' id='o2e'></p><button onclick='otp2()'>Confirm</button><button class='alt' style='margin-top:8px' onclick='PEND2=null;closeSheet()'>Cancel</button></div>";
+var h=_v8();
+if(m==="sec")h=h.replace("<div class=\"acts\"><button class=\"alt\" onclick=\"secType(1)\">Use PIN</button><button class=\"alt\" onclick=\"secType(2)\">Use pattern</button></div>","<div class=\"acts\">"+[["pin","6-digit PIN"],["pin4","4-digit PIN"],["pin8","8-digit PIN"],["pass","Password"],["pattern","Pattern lock"]].map(function(x){return"<button class=\"alt\" onclick=\"secT('"+x[0]+"')\">"+x[1]+"</button>"}).join("")+"</div>");
+if(m==="sx")h=h.replace("<h2>Security log</h2>","<div class='note'><b>Active protections:</b> salted and hashed lock, lockouts after wrong tries, OTP check on risky payments (₹10,000 or more, 12am to 5am, any international payment), card and wallet freeze, your own limits, auto and background lock.</div><h2>Security log</h2>");
+return h};
+var _vo=viewOtp;viewOtp=function(){var cc=S.cc||"91",o="";[["91","India"],["1","USA or Canada"],["44","UK"],["971","UAE"],["65","Singapore"],["61","Australia"],["49","Germany"],["81","Japan"],["966","Saudi Arabia"],["977","Nepal"]].forEach(function(c){o+="<option value='"+c[0]+"'"+(c[0]===cc?" selected":"")+">"+c[1]+" (+"+c[0]+")</option>"});
+return _vo().replace("<label for=\"mob\">Mobile number</label><input id=\"mob\" inputmode=\"numeric\" maxlength=\"10\"","<label for=\"cc\">Country (international members welcome)</label><select id=\"cc\" onchange=\"setCc(this.value)\">"+o+"</select><label for=\"mob\">Mobile number</label><input id=\"mob\" inputmode=\"numeric\" maxlength=\"14\"").replace("sent to +91 ","sent to +"+cc+" ")};
+window.setCc=function(v){S.cc=v;save();render()};
+DOCS.foreign=["Passport number (any country)",/^[A-Z0-9]{6,9}$/,"6 to 9 letters or digits"];
+var _vk=viewKyc;viewKyc=function(){var h=_vk();if(S.cc&&S.cc!=="91")h=h.replace("<option value=\"foreign\">","<option value=\"foreign\" selected>").replace("placeholder=\"12 digits\"","placeholder=\"6 to 9 letters or digits\"").replace("Aadhaar number</label><input id=\"oid\"","Passport number (any country)</label><input id=\"oid\"");return h};
+var _vh=viewHome;viewHome=function(){var h=_vh(),c=S.card;
+h=h.replace("<h2>Rewards</h2>","<h2>"+CARDN+"</h2><div class='list'><div class='item'><div>"+(c?"Card ••••"+c.last4:"Get the card at ₹1,00,000")+"<small>"+(c?(c.frozen?"Frozen":"Active. Works abroad too."):"₹1,000 one time. Pay anywhere, even abroad.")+"</small></div><button class='sm' onclick='openCard()'>"+(c?"Open":"View")+"</button></div><div class='item'><div>🌍 International pay<small>USD, EUR, GBP and 9 more currencies</small></div><button class='alt sm' onclick='openIntl()'>Pay</button></div></div><h2>Rewards</h2>");
+return h.replace("<h2>Quick pay</h2><div class='tiles'>","<h2>Quick pay</h2><div class='tiles'>"+tile("🌍","#1d4ed8","International pay","openIntl()")+tile("💳","#1b2a49",CARDN,"openCard()"))};
+})();
+/* ---- v9: phone-style 3x3 pattern lock, motion, splash ---- */
+(function(){
+var P=[],drawing=false,last=null,_e=entryHtml;
+function xy(i){return[50+(i%3)*100,50+Math.floor(i/3)*100]}
+function pt(e){var r=$("pad3").getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*300/r.height]}
+function hit(p){for(var i=0;i<9;i++){var c=xy(i),dx=p[0]-c[0],dy=p[1]-c[1];if(dx*dx+dy*dy<=38*38)return i}return-1}
+function draw(live){var el=$("sv");if(!el||!$("pl3"))return;el.value=P.map(function(i){return String.fromCharCode(97+i)}).join("");$("pl3").setAttribute("points",P.map(function(i){return xy(i).join(",")}).join(" "));for(var i=0;i<9;i++){var on=P.indexOf(i)>=0;$("d3"+i).setAttribute("fill",on?"var(--teal)":"var(--line)");$("h3"+i).setAttribute("opacity",on?".18":"0")}
+var l=$("ll3");if(live&&P.length){var a=xy(P[P.length-1]);l.setAttribute("x1",a[0]);l.setAttribute("y1",a[1]);l.setAttribute("x2",live[0]);l.setAttribute("y2",live[1]);l.setAttribute("opacity",1)}else l.setAttribute("opacity",0);$("pd").textContent=P.length?P.length+" dots":""}
+function add(i){if(i<0||P.indexOf(i)>=0)return;if(P.length){var a=P[P.length-1],r1=Math.floor(a/3),c1=a%3,r2=Math.floor(i/3),c2=i%3;if(Math.abs(r1-r2)%2===0&&Math.abs(c1-c2)%2===0&&(Math.abs(r1-r2)===2||Math.abs(c1-c2)===2)){var m=(r1+r2)/2*3+(c1+c2)/2;if(P.indexOf(m)<0)P.push(m)}}P.push(i);try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
+var _cl=clearPp;clearPp=function(){if($("pad3")){P=[];draw(null)}else _cl()};
+entryHtml=function(t){if(t!=="pattern")return _e(t);P=[];var h="<input id='sv' type='hidden'><div id='pd' style='height:24px;text-align:center;font-size:14px;color:var(--mute)' aria-live='polite'></div><svg id='pad3' viewBox='0 0 300 300' width='100%' style='max-width:300px;display:block;margin:0 auto;touch-action:none' role='img' aria-label='Pattern pad. Drag across the dots to connect at least 4.'>";
+for(var i=0;i<9;i++){var c=xy(i);h+="<circle id='h3"+i+"' cx='"+c[0]+"' cy='"+c[1]+"' r='30' fill='var(--teal)' opacity='0'/><circle id='d3"+i+"' cx='"+c[0]+"' cy='"+c[1]+"' r='9' fill='var(--line)'/>"}
+return h+"<polyline id='pl3' points='' fill='none' stroke='var(--teal)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' opacity='.8'/><line id='ll3' x1='0' y1='0' x2='0' y2='0' stroke='var(--teal)' stroke-width='5' stroke-linecap='round' opacity='0'/></svg><p style='font-size:13px;text-align:center;margin:6px 0 0'>Connect at least 4 dots, like on your phone lock screen.</p><button class='alt sm' style='margin:10px auto 0;display:block' onclick='clearPp()'>Clear</button>"};
+document.addEventListener("pointerdown",function(e){var p=e.target.closest&&e.target.closest("#pad3");if(!p)return;e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch(x){}P=[];drawing=true;last=pt(e);add(hit(last));draw(last)});
+document.addEventListener("pointermove",function(e){if(!drawing||!$("pad3"))return;var q=pt(e),dx=q[0]-last[0],dy=q[1]-last[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/8));for(var k=1;k<=n;k++)add(hit([last[0]+dx*k/n,last[1]+dy*k/n]));last=q;draw(q)});
+["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){if(drawing){drawing=false;draw(null)}})});
+/* motion */
+var _go=window.go;window.go=function(k){try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}_go(k);var m=document.querySelector("main,#app");if(m){m.classList.remove("pg");void m.offsetWidth;m.classList.add("pg")}};
+var _r=render;render=function(){_r();if(!window.__cu){var b=document.querySelector(".big");if(b&&/\d/.test(b.textContent)&&S.balance>0){window.__cu=1;var t0=performance.now(),el=b;(function f(t){var k=Math.min(1,(t-t0)/700);if(!document.body.contains(el))return;el.textContent=fmt(Math.round(S.balance*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0)}}};
+try{if(!sessionStorage.getItem("sp")){sessionStorage.setItem("sp","1");var s=document.createElement("div");s.id="splash";s.innerHTML="<div><b>RAJ.pay</b><span>भारत</span></div>";document.body.appendChild(s);setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},450)},900)}}catch(x){}
+})();
+/* ---- v10: FamX-style dark classic layout: Accounts, Spends, Home, Rewards, Keeper ---- */
+(function(){
+var TAB="home",ACC="wallet",KEYS=["acc","spend","home","rew","keep"],ICO=["🏦","📊","🏠","🏆","🪙"],MAP={pay:"home",svc:"home",hist:"spend"},
+NV={en:["Accounts","Spends","Home","Rewards","Keeper"],hi:["अकाउंट","खर्च","होम","इनाम","गुल्लक"]},
+APN=[["BHIM","#f97316"],["PhonePe","#5f259f"],["Google Pay","#1a73e8"],["Paytm","#00b9f1"],["Airtel Thanks","#e40000"],["MyJio","#0a3a9c"],["YouTube","#dc2626"],["Instagram","#c026d3"],["Facebook","#1d4ed8"],["Telegram","#0284c7"]],
+PH=["Pay any shop or bill","Recharge your mobile","Pay abroad in any currency","Find a service"],
+CN="<svg width='16' height='16' viewBox='0 0 24 24' aria-hidden='true' style='vertical-align:-3px'><circle cx='12' cy='12' r='10' fill='#f59e0b' stroke='#b45309' stroke-width='2'/><text x='12' y='16.5' text-anchor='middle' font-size='12' font-weight='700' fill='#7c2d12' font-family='sans-serif'>D</text></svg>",
+NEEDS={"Bills and subscriptions":1,"Recharge":1,"Travel":1,"Food and drinks":1},FQ="";
+if(!S.theme){S.theme="dark";save()}if(S.theme==="dark")document.documentElement.setAttribute("data-theme","dark");
+function lab(i){return NV[S.lang==="hi"?"hi":"en"][i]}
+function K(){S.kp=S.kp||{bal:0,ts:Date.now(),auto:false};return S.kp}
+function accrue(){var k=K(),d=Math.floor((Date.now()-k.ts)/864e5);if(d>0){if(k.bal>0)k.bal+=Math.floor(k.bal*.05/365*d);k.ts+=d*864e5;save()}}
+function uid(){return S.mobile+"@rajpay"}
+function X2(){S.sx=S.sx||{};return S.sx}
+function money(p){return X2().hide?"₹ ••••":fmt(p)}
+function cat(n){n=n||"";return /chai|cafe|food|restaurant|swiggy|zomato/i.test(n)?"Food and drinks":/metro|cab|fuel|bus|train|travel/i.test(n)?"Travel":/recharge|airtel|jio/i.test(n)?"Recharge":/bill|electric|water|gas|insurance|premium|loan|ott|subscription|game/i.test(n)?"Bills and subscriptions":"Shopping and other"}
+function month(){var n=Date.now(),sp=0,m={};S.ledger.forEach(function(e){if(e.type==="spend"&&mk(e.ts)===mk(n)){sp+=e.amt;var k=cat(e.note);m[k]=(m[k]||0)+e.amt}});return{sp:sp,m:m}}
+function dt(ts){return new Date(ts).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function pill(t,f){return"<button class='pill' onclick=\""+f+"\">"+t+"</button>"}
+function lr(i,t,f,s){return"<button class='lr' onclick=\""+f+"\"><span class='li'>"+i+"</span><span class='lt'>"+t+(s?"<small>"+s+"</small>":"")+"</span><span aria-hidden='true'>›</span></button>"}
+function rc(i,t,s,f,c){return"<button class='rc' style='background:"+c+"' onclick=\""+f+"\"><span>"+i+"</span><div><b>"+t+"</b><small>"+s+"</small></div></button>"}
+function rows(n){var h="";S.ledger.slice(0,n).forEach(function(e){var cr=e.type==="load"||e.type==="cashback";h+="<div class='lr' style='cursor:default'><span class='li'>"+(cr?"⬇️":"⬆️")+"</span><span class='lt'>"+esc(e.note)+"<small>"+dt(e.ts)+"</small></span><b style='color:"+(cr?"var(--ok)":"var(--ink)")+"'>"+(cr?"+":"-")+fmt(e.amt)+"</b></div>"});return h||"<div class='note'>No activity yet. Add money to start.</div>"}
+function top(){return"<div class='top'><button class='av' onclick='openSettings()' aria-label='Settings'>"+esc(S.kyc.name.charAt(0).toUpperCase())+"</button><button class='sp' onclick='openFind()'><span aria-hidden='true'>🔍</span><span id='ph'>"+PH[0]+"</span></button><button class='sq' onclick='openScan()' aria-label='Scan and pay'>📷</button></div>"}
+function balr(){return"<div class='balr'><div><small>Wallet balance</small><b>"+money(S.balance)+"</b></div><button class='eye' onclick='eye()' aria-label='Show or hide balance'>"+(X2().hide?"🙈":"👁")+"</button><button class='gold' onclick='openLoad()'>+ Add money</button></div>"}
+function home(){var gc=function(i,t,s,f){return"<button class='gc' onclick=\""+f+"\"><span>"+i+"</span><b>"+t+"</b><small>"+s+"</small></button>"};
+return top()+balr()+"<div class='ban'><small>NEW</small><h3>Pay abroad in 12 currencies</h3><p>USD, EUR, GBP and more, right at checkout.</p><button class='gold' onclick='openIntl()'>Try International pay</button></div>"+
+"<div class='rail'>"+pill("📷 Scan QR","openScan()")+pill("👁 Balance","showBal()")+pill("🕘 History","openHist()")+pill("📱 Recharge","openRecharge()")+pill("🧾 Pay bills","openSvcs()")+pill("🌍 International","openIntl()")+"</div>"+
+"<h2>Recommended</h2><div class='rail'>"+[["💳","DD Card","openCard()"],["🎁","Refer and earn","openRefer()"],["🪙","Keeper","go('keep')"],["🎯","Budget","openBudget()"],["🔐","Security","openSx()"]].map(function(x){return"<button class='cir' onclick=\""+x[2]+"\"><span>"+x[0]+"</span>"+x[1]+"</button>"}).join("")+"</div>"+
+"<h2>Picked for you</h2>"+rc("🪙","Pay ₹10,000, earn 50 D Coins","Every ₹10,000 you pay adds D Coins.","openScan()","linear-gradient(135deg,#3d5a0f,#1d3a08)")+
+"<h2>Spend less, save more</h2><div class='gt'>"+gc("🧾","Bills and recharge","Pay in seconds","openSvcs()")+gc("🚇","Travel","Metro, FASTag, tickets","openSvcs()")+gc("🎬","Entertainment","OTT and games","openSvcs()")+gc("💰","Loans","Quick approval","openLoan()")+gc("🧮","Split a bill","Share with friends","openSplit()")+gc("🔗","Linked apps","UPI, social and more","openSvcs()")+"</div>"+
+"<h2>RAJ.pay upgrades</h2><div class='rail'>"+rc("🏦","Link your bank","Add money straight from your account","openBank()","linear-gradient(135deg,#0f2f6b,#0a1d44)")+rc("💳","Get the डीडी राज कार्ड","At ₹1,00,000 in your wallet","openCard()","linear-gradient(135deg,#6b3a0f,#3a1f08)")+rc("🎁","Refer 5 friends, earn ₹10","Share your code","openRefer()","linear-gradient(135deg,#0f4a3a,#08281f)")+rc("🛡️","Upgrade to Full-KYC","₹20,00,000 balance","openUpgrade()","linear-gradient(135deg,#4a0f4f,#260828)")+"</div>"+
+lr("💬","Help for payments and services","toast('Support is simulated in this demo.')")+"<p style='text-align:center;color:var(--mute);margin:18px 0 4px'>Your ID</p><div class='idc'><span>"+esc(uid())+"</span><button onclick='copyId()' aria-label='Copy ID'>⧉</button></div>"}
+function qr(){try{if(window.qrcode){var q=qrcode(0,"M");q.addData(location.href.split("#")[0].split("?")[0]+"?ref="+encodeURIComponent(uid()));q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}}catch(e){}return"<div style='padding:40px 8px;color:#555;font-size:13px;text-align:center'>The QR loads once you are online.</div>"}
+function dd(){var c=S.card;return"<button class='ddc' onclick='openCard()' style='"+(c&&c.frozen?"filter:grayscale(1);opacity:.7;":"")+"'><div style='display:flex;justify-content:space-between;font-weight:700'><span>डीडी राज कार्ड</span><span>RAJ.pay</span></div><div style='margin:22px 0 6px;letter-spacing:2px;font-size:17px'>•••• •••• •••• "+(c?c.last4:"••••")+"</div><div style='display:flex;justify-content:space-between;font-size:12px'><span>"+esc(S.kyc.name.toUpperCase())+"</span><span>"+(c?"VALID THRU "+c.exp:"Tap to get yours")+"</span></div></button>"}
+function acc(){var h=top()+"<div class='seg'><button class='"+(ACC==="wallet"?"on":"")+"' onclick=\"accT('wallet')\">Wallet</button><button class='"+(ACC==="bank"?"on":"")+"' onclick=\"accT('bank')\">Bank</button></div>";
+if(ACC==="bank")return h+"<div class='cd'><div class='r'><span>Bank account</span><b>"+(S.bank?"•••• "+esc(S.bank.last):"Not linked")+"</b></div><p style='color:var(--mute)'>Link a bank to add money straight into your wallet.</p><button class='gold' onclick='openBank()'>"+(S.bank?"Change bank":"Link bank")+"</button></div>"+lr("🧾","Pay bills and services","openSvcs()")+lr("🌍","International pay","openIntl()")+lr("🔗","Linked apps","openSvcs()","UPI, recharge and social apps");
+return h+"<div class='qrb'>"+qr()+"</div><div class='idc'><span>"+esc(uid())+"</span><button onclick='copyId()' aria-label='Copy ID'>⧉</button><button onclick='shareId()' aria-label='Share'>↗</button></div><p style='text-align:center;color:var(--mute);font-size:13px;margin:-8px 0 14px'>Your ID and invite QR. Friends who scan it can join RAJ.pay.</p>"+balr()+dd()+
+"<h2>Manage your money</h2>"+lr("🕘","View transactions","openHist()")+lr("🏦","Saved payment modes","openBank()")+lr("🌍","International pay","openIntl()")+lr("⏰","Bill reminders","openRem()")+lr("🎯","Monthly budget","openBudget()")+lr("🔐","Security center","openSx()")+lr("⚙️","Settings","openSettings()")+netCard()+
+"<h2>Things to keep in mind</h2><div class='rail'>"+["Never share your PIN or OTP with anyone.","Only trust RAJ.pay’s official app and channels.","Lock your wallet with a PIN, password or pattern."].map(function(t){return"<div class='rc' style='background:var(--surface);color:var(--ink);width:200px;min-height:110px'><span>🛡️</span><b style='font-size:15px;font-family:inherit'>"+t+"</b></div>"}).join("")+"</div>"}
+function spends(){var m=month(),b=S.budget,n=0,w=0,t,np;for(var k in m.m){if(NEEDS[k])n+=m.m[k];else w+=m.m[k]}t=n+w;np=t?Math.round(n/t*100):0;
+var rem=(S.rem||[]).slice(0,3).map(function(x){var d=new Date(),td=d.getDate(),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),k=x.d>=td?x.d-td:dim-td+x.d;return lr("⏰",esc(x.n),"openRem()",k===0?"Due today":k===1?"Due tomorrow":"Due in "+k+" days")}).join("");
+return top()+"<div class='pgt'>Spends</div><button class='cd' style='width:100%;text-align:left;color:var(--ink)' onclick='openBudget()'><div class='r'><span>Total spends this month</span><b>"+fmt(m.sp)+"</b></div><div class='r'><span style='color:var(--mute)'>"+(b?"Monthly budget":"Tap to set a budget")+"</span><b style='font-size:18px;color:var(--teal)'>"+(b?(m.sp>b?"Over by "+fmt(m.sp-b):fmt(b-m.sp)+" left"):"")+"</b></div>"+(b?"<div class='bar'><i style='width:"+Math.min(100,Math.round(m.sp/b*100))+"%'></i></div>":"")+"</button>"+
+"<div class='cd'><h2 style='margin:0 0 6px;border:0'>Needs and wants</h2><p style='color:var(--mute);margin:0 0 8px'>"+(t?"Here is how your month is split.":"Pay something to see your split.")+"</p><div class='nw'><div>Needs<div class='bar2' style='background:#e3ae4c;width:"+Math.max(18,np)+"%'>"+np+"%</div></div><div>Wants<div class='bar2' style='background:#f4efe3;width:"+Math.max(18,100-np)+"%'>"+(t?100-np:0)+"%</div></div></div></div>"+
+(rem?"<h2>Bill reminders</h2>"+rem:"")+"<h2>History</h2>"+rows(8)+"<button class='alt' style='margin-top:6px' onclick='openHist()'>See all activity</button>"}
+function rew(){var cs=S.cards||[],un=cs.filter(function(x){return!x.open}).length,cb=0,g="";S.ledger.forEach(function(e){if(e.type==="cashback"&&e.note.indexOf("Keeper")!==0)cb+=e.amt});
+cs.slice(0,12).forEach(function(x){g+=x.open?"<div class='scr done' style='display:flex;align-items:center;justify-content:center;text-align:center;padding:6px'>"+(x.amt?"Won "+fmt(x.amt):"Better luck")+"</div>":"<button class='scr' onclick=\"scratch('"+x.id+"')\">🎟 Scratch</button>"});
+var c=S.cbPaid||0;
+return top()+"<div class='coins'><span>"+CN+" <b>"+(S.coins||0)+"</b> D Coins</span><span>🎟 <b>"+un+"</b> cards</span><span>💰 <b>"+fmt(cb)+"</b> won</span></div><div class='pgt'>Rewards</div>"+
+"<div class='cd'><div class='r'><span>Pay "+fmt(1000000-c)+" more</span><b style='font-size:18px;color:var(--teal)'>"+CN+" 50 D Coins</b></div><div class='bar'><i style='width:"+Math.round(c/10000)+"%'></i></div><p style='color:var(--mute);margin:8px 0 0;font-size:13px'>You get 50 D Coins for every ₹10,000 you pay.</p></div>"+
+"<h2>Scratch cards</h2>"+(g?"<div class='gt' style='grid-template-columns:1fr 1fr 1fr'>"+g+"</div>":"<div class='note'>Every payment earns a scratch card. Win up to ₹20.</div>")+
+"<h2>Refer and earn</h2>"+rc("🎁","Refer 5 friends, earn ₹10",Math.min(5,(S.refs||[]).length)+" of 5 friends joined","openRefer()","linear-gradient(135deg,#0f4a3a,#08281f)")+"<h2>Your D Card</h2>"+dd()}
+function jar(b){var n=b>0?Math.min(18,Math.floor(b/5000)+1):0,c="";for(var i=0;i<n;i++){var cx=62+(i%3)*48+(Math.floor(i/3)%2)*12,cy=226-Math.floor(i/3)*17;c+="<ellipse cx='"+cx+"' cy='"+cy+"' rx='22' ry='15' fill='#e3ae4c' stroke='#9a6a1a' stroke-width='2'/><ellipse cx='"+cx+"' cy='"+(cy-2)+"' rx='14' ry='9' fill='none' stroke='#f6d98f' stroke-width='2'/>"}
+return"<svg viewBox='0 0 220 260' width='100%' role='img' aria-label='Keeper jar'><rect x='46' y='20' width='128' height='30' rx='8' fill='#8a5a1f'/><path d='M60 50h100v14c26 6 34 26 34 46v100c0 24-14 38-38 38H64c-24 0-38-14-38-38V110c0-20 8-40 34-46z' fill='rgba(255,255,255,.05)' stroke='#caa45a' stroke-width='3'/>"+c+"</svg>"}
+function keeper(){var k=K();return top()+"<div class='pgt' style='text-align:center'>A saving jar for your big plans</div><div class='jar'>"+jar(k.bal)+"<div class='tag'>Keeper balance<b>"+money(k.bal)+"</b></div></div><p style='text-align:center'><span class='pill' style='display:inline-block'>Earn 5% a year (demo rate)</span></p><div class='jb'><button onclick=\"openKeep('wd')\"><span>⚠️</span>Withdraw</button><button class='big2' onclick=\"openKeep('save')\">Save</button><button onclick='autoK()'><span>🔄</span>Autosave "+(k.auto?"on":"off")+"</button></div><p style='text-align:center;color:var(--mute);font-size:13px'>Autosave rounds each payment up to the next ₹10 and drops the change in your jar.</p>"}
+function nav(){var h="<nav class='bn' aria-label='Main'>";KEYS.forEach(function(k,i){h+="<button class='"+(TAB===k?"on":"")+"' onclick=\"go('"+k+"')\"><span aria-hidden='true'>"+ICO[i]+"</span>"+lab(i)+"</button>"});return h+"</nav>"}
+/* actions */
+window.go=function(k){TAB=MAP[k]||k;try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}render();window.scrollTo(0,0);var m=document.querySelector("main");if(m){m.classList.remove("pg");void m.offsetWidth;m.classList.add("pg")}};
+window.accT=function(v){ACC=v;render()};
+window.eye=function(){var x=X2();x.hide=!x.hide;save();render()};
+window.showBal=function(){toast("Wallet balance: "+fmt(S.balance))};
+window.copyId=function(){if(navigator.clipboard)navigator.clipboard.writeText(uid()).then(function(){toast("ID copied.")},function(){toast(uid())});else toast(uid())};
+window.shareId=function(){var t="Join me on RAJ.pay (Digital Bharat). My ID: "+uid();if(navigator.share)navigator.share({text:t}).catch(function(){});else copyId()};
+window.autoK=function(){var k=K();k.auto=!k.auto;save();render();toast("Autosave "+(k.auto?"on":"off"))};
+window.openKeep=function(t){SH={mode:"keep",kt:t,err:""};render()};
+window.keepGo=function(){var k=K(),a=Math.round(parseFloat($("ka").value||"0")*100),e=$("ke");if(!(a>0)){e.textContent="Enter an amount.";return}
+if(SH.kt==="save"){if(a>S.balance){e.textContent="Not enough in your wallet.";return}S.balance-=a;k.bal+=a;S.ledger.unshift({id:"L"+(S.seq++),type:"keeper",amt:a,after:S.balance,ts:Date.now(),note:"Moved to Keeper"})}
+else{if(a>k.bal){e.textContent="Your jar has only "+fmt(k.bal)+".";return}if(S.balance+a>LIM.bal){e.textContent="Your wallet can’t hold that much.";return}k.bal-=a;S.balance+=a;S.ledger.unshift({id:"L"+(S.seq++),type:"cashback",amt:a,after:S.balance,ts:Date.now(),note:"Keeper withdrawal"})}
+save();closeSheet()};
+var SL=[["Mobile recharge","openRecharge()","📱"]].concat(BILLS.map(function(b,i){return[b[0],"openBill("+i+")",ICONS[i]]}),OTT.map(function(o,i){return[o[0],"openOtt("+i+")","🎬"]}),[["Get a loan","openLoan()","💰"],["International pay","openIntl()","🌍"],["Scan and pay","openScan()","📷"],["Add money","openLoad()","➕"],["Split a bill","openSplit()","🧮"],["Monthly budget","openBudget()","🎯"],["Keeper","go('keep')","🪙"],["Security center","openSx()","🔐"]],[["Metro card top-up","Card number","🚇"],["Train or bus ticket","Booking reference","🚆"],["Traffic challan","Challan number","🚦"],["Credit card bill","Card number","💳"],["Postpaid mobile bill","Mobile number","📶"],["Parking pass","Vehicle number","🅿️"],["Local body tax","Property or account ID","🏛️"],["Government fees","Reference number","📄"]].map(function(x){return[x[0],"openSvc('"+x[0]+"','"+x[1]+"')",x[2]]}));
+function flist(q){q=q.toLowerCase();var h="";SL.forEach(function(s){if(!q||s[0].toLowerCase().indexOf(q)>=0)h+="<button class='lr' onclick=\"closeSheet();"+s[1]+"\"><span class='li'>"+s[2]+"</span><span class='lt'>"+esc(s[0])+"</span><span>›</span></button>"});return h||"<div class='note'>No match. Try another word.</div>"}
+window.openFind=function(){FQ="";SH={mode:"find",err:""};render()};
+window.fq2=function(v){FQ=v;$("fl").innerHTML=flist(v)};
+window.openSvcs=function(){SH={mode:"svcs",err:""};render()};
+function svcsSheet(){var I=function(i){return tile(ICONS[i],COLS[i],BILLS[i][0],"openBill("+i+")")},sv=function(ic,c,n,l){return tile(ic,c,n,"openSvc('"+n+"','"+l+"')")},T=function(t,x){return"<h2>"+t+"</h2><div class='tiles'>"+x+"</div>"},ott="",ap="";
+OTT.forEach(function(o,i){ott+=tile(o[1],o[2],o[0],"openOtt("+i+")")});
+APN.forEach(function(a,i){var lg=S.logos&&S.logos[a[0]],ln=S.linked&&S.linked[a[0]];ap+="<button class='tile' onclick='openApp("+i+")'><span class='ico' style='background:"+a[1]+"'>"+(lg?"<img alt='' src='"+lg+"' style='width:100%;height:100%;border-radius:14px;object-fit:cover'>":a[0].charAt(0))+"</span>"+a[0]+"<small style='font-weight:400;color:"+(ln?"var(--ok)":"var(--mute)")+"'>"+(ln?"Linked":"Not linked")+"</small></button>"});
+return"<div class='panel'><h2 style='margin-top:0'>All services</h2>"+T("Recharge and bills",tile("📱",COLS[0],"Mobile recharge","openRecharge()")+I(1)+I(2)+I(3)+I(4)+sv("📶",COLS[7],"Postpaid mobile bill","Mobile number"))+T("Travel and transport",I(5)+sv("🚇",COLS[1],"Metro card top-up","Card number")+sv("🚆",COLS[2],"Train or bus ticket","Booking reference")+sv("🚦",COLS[9],"Traffic challan","Challan number")+sv("🅿️",COLS[5],"Parking pass","Vehicle number"))+T("Entertainment and games",ott+I(8))+T("Money and insurance",tile("💰",COLS[3],"Get a loan","openLoan()")+I(0)+sv("💳",COLS[4],"Credit card bill","Card number"))+T("Education and government",I(6)+I(7)+sv("🏛️",COLS[2],"Local body tax","Property or account ID")+sv("📄",COLS[8],"Government fees","Reference number"))+T("Linked apps",ap)+"<p style='font-size:13px;margin-top:8px'>Add each app’s official logo yourself from your own files. Logos need each company’s permission.</p><button class='alt' style='margin-top:14px' onclick='closeSheet()'>Close</button></div>"}
+var _v10=viewSheet2;viewSheet2=function(){var m=SH.mode;
+if(m==="find")return"<div class='panel'><h2 style='margin-top:0'>Find a service</h2><input id='fq' type='search' placeholder='Search services, bills, shops' aria-label='Search' value='"+esc(FQ)+"' oninput='fq2(this.value)'><div id='fl' style='margin-top:12px'>"+flist(FQ)+"</div><button class='alt' onclick='closeSheet()'>Close</button></div>";
+if(m==="svcs")return svcsSheet();
+if(m==="keep")return"<div class='panel'><h2 style='margin-top:0'>"+(SH.kt==="save"?"Save to Keeper":"Withdraw from Keeper")+"</h2><p>Jar balance: <b>"+fmt(K().bal)+"</b>. Wallet: <b>"+fmt(S.balance)+"</b>.</p><label for='ka'>Amount (₹)</label><input id='ka' inputmode='decimal'><p class='err' id='ke'></p><button onclick='keepGo()'>"+(SH.kt==="save"?"Save":"Withdraw")+"</button><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Cancel</button></div>";
+return _v10()};
+var _sp=spend;spend=function(){var b=S.ledger.length,r=_sp.apply(this,arguments);if(r&&S.ledger.length>b&&S.ledger[0].type==="spend"&&K().auto){var p=S.ledger[0].amt,ru=(1000-p%1000)%1000;if(ru>0&&S.balance>=ru){S.balance-=ru;K().bal+=ru;S.ledger.unshift({id:"L"+(S.seq++),type:"keeper",amt:ru,after:S.balance,ts:Date.now(),note:"Autosave to Keeper"});save();render()}}return r};
+viewHome=function(){accrue();var x=S.sx||{};STEP=(x.strict&&S.sec)?100:200000;return{acc:acc,spend:spends,home:home,rew:rew,keep:keeper}[TAB]()+nav()};
+
+(function(){
+var RB="<div class='rpt'>Money transfer</div><div class='rpg'><button onclick='openScan()'><b>▦</b>Scan<br>&amp; Pay</button><button onclick='openReq()'><b>↙</b>Request<br>money</button><button onclick='openBank()'><b>🏛</b>To bank<br>&amp; self</button><button onclick='openHist()'><b>🧾</b>Balance<br>&amp; History</button></div>"+
+"<div class='rpc'><div class='h'><h2 style='margin:0;border:0;padding:0'>Recharge &amp; Bills</h2><a onclick='openSvcs()'>View all</a></div><div class='rpg'><button onclick='openRecharge()'><b>📱</b>Mobile<br>Recharge</button><button onclick='openBill(5)'><b>🚗</b>FASTag<br>Recharge</button><button onclick='openBill(1)'><b>💡</b>Electricity<br>Bill</button><button onclick='openBill(2)'><b>📡</b>DTH<br>Recharge</button></div></div>";
+function strip(){var d=S.myd?"My limit "+fmt(S.myd):"Set my daily limit";return"<div class='rps'><button class='"+(S.frz?"on":"")+"' onclick='openSafe()'>"+(S.frz?"🔒 Payments frozen":"🛡 Freeze payments")+"</button><button onclick='openSafe()'>🎚 "+d+"</button><button onclick='openReq()'>↙ Request money</button><button onclick='openSplit()'>🧮 Split a bill</button></div>"}
+var _h=home;home=function(){return _h().replace("<div class='ban'>",RB+strip()+"<div class='ban'>")};
+var _cs=checkSpend;checkSpend=function(p){if(S.frz)return"Payments are frozen. Unfreeze them in Safety controls.";if(S.myd){var q=spendSums();if(q.d+p>S.myd)return"This would cross your own daily limit of "+fmt(S.myd)+". You can change it in Safety controls."}return _cs(p)};
+window.openSafe=function(){SH={mode:"safe",err:""};render()};
+window.openReq=function(){SH={mode:"req",err:""};render()};
+function doFrz(){S.frz=!S.frz;save();closeSheet();toast(S.frz?"All payments are frozen.":"Payments are active again.")}
+window.tglFrz=function(){if(S.frz&&S.sec)askAuth(doFrz);else doFrz()};
+window.saveMyd=function(){var v=$("myd").value.trim(),m=$("sfe");if(v===""){S.myd=0;save();closeSheet();toast("Own daily limit removed.");return}var a=Math.round(parseFloat(v)*100);if(!(a>=100&&a<=LIM.day)){m.textContent="Enter an amount from ₹1 to "+fmt(LIM.day)+".";return}S.myd=a;save();closeSheet();toast("Your daily limit is "+fmt(a)+".")};
+window.mkReq=function(){var a=parseFloat($("ra").value||"0"),n=$("rn").value.trim(),m=$("rqe");if(!(a>0)){m.textContent="Enter an amount.";return}var t="Please pay ₹"+a.toLocaleString("en-IN")+" to "+S.kyc.name+" on RAJ.pay"+(n?" for "+n:"")+". My ID: "+uid();$("rt").value=t;$("rb").style.display="flex";m.textContent=""};
+window.cpReq=function(){var t=$("rt").value;if(navigator.share){navigator.share({text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast("Copied. Paste it in any chat.")},function(){toast("Select the text and copy it.")})}else toast("Select the text and copy it.")};
+var _v=viewSheet2;viewSheet2=function(){var m=SH.mode;
+if(m==="safe")return"<div class='panel'><h2 style='margin-top:0'>Safety controls</h2><p>Stop every payment in one tap, or set a daily limit lower than the ₹20,000 wallet limit.</p><button onclick='tglFrz()' style='background:"+(S.frz?"#18794e":"#b3261e")+";color:#fff'>"+(S.frz?"Unfreeze payments":"Freeze all payments")+"</button><label for='myd'>My daily payment limit (₹)</label><input id='myd' inputmode='decimal' placeholder='Up to "+(LIM.day/100)+"' value='"+(S.myd?S.myd/100:"")+"'><p class='err' id='sfe'></p><button onclick='saveMyd()'>Save limit</button><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Close</button></div>";
+if(m==="req")return"<div class='panel'><h2 style='margin-top:0'>Request money</h2><p>Make a message that asks someone to pay you. You can send it on any chat app.</p><label for='ra'>Amount (₹)</label><input id='ra' inputmode='decimal'><label for='rn'>For (optional)</label><input id='rn' maxlength='40' placeholder='Dinner, rent, tickets'><p class='err' id='rqe'></p><button onclick='mkReq()'>Make request</button><div id='rb' style='display:none;flex-direction:column;gap:8px;margin-top:12px'><textarea id='rt' rows='3' readonly style='width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink)'></textarea><button class='alt' onclick='cpReq()'>Share or copy</button></div><button class='alt' style='margin-top:8px' onclick='closeSheet()'>Close</button></div>";
+return _v()};
+})();
+var pi=0;setInterval(function(){var e=document.getElementById("ph");if(!e)return;pi=(pi+1)%PH.length;e.style.opacity=0;setTimeout(function(){var f=document.getElementById("ph");if(f){f.textContent=PH[pi];f.style.opacity=1}},250)},2800);
+})();
+LOCKED=!!S.sec;armIdle();applyTier();render();
+</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+var IP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();IP=e;if(document.getElementById("inst"))return;var b=document.createElement("div");b.id="inst";b.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:30;background:#1b2a49;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px";b.innerHTML="<span style='flex:1'>Install RAJ.pay on your phone</span><button id='ib' style='width:auto;background:#e8912d;color:#10231f;padding:8px 14px;border-radius:10px'>Install</button><button id='ix' aria-label='Dismiss' style='width:auto;background:none;color:#fff;padding:8px'>✕</button>";document.body.appendChild(b);document.getElementById("ib").onclick=function(){b.remove();IP.prompt()};document.getElementById("ix").onclick=function(){b.remove()}});
+window.addEventListener("appinstalled",function(){var b=document.getElementById("inst");if(b)b.remove()});
+</script>
+</body>
+</html>
